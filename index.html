@@ -25,42 +25,65 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 var(--sans); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
 
-  /* Encabezado */
-  .top { background: var(--bg); border-bottom: 1px solid var(--line); padding: 22px 32px 0; }
-  .wrap { max-width: 1280px; margin: 0 auto; }
-  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
-  .brandbox { display: flex; align-items: center; gap: 22px; min-width: 0; }
-  .logo { height: 80px; width: auto; display: block; flex: none; }
-  .titles { border-left: 1px solid var(--sand-2); padding-left: 22px; min-width: 0; }
-  .eyebrow { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 0 0 2px; font-weight: 500; }
-  h1 { font-family: var(--serif); font-size: 32px; line-height: 1.1; font-weight: 600; margin: 0; letter-spacing: .01em; }
-  .ctrl { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
-  .ctrl label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
-  select { font: inherit; font-weight: 500; color: var(--fg); padding: 8px 34px 8px 12px; border-radius: 8px; border: 1px solid var(--sand-2); background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231c1b18' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center; appearance: none; min-width: 180px; cursor: pointer; }
-  select:focus-visible, .tab:focus-visible, input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-  .badge { font-size: 11.5px; background: var(--warn-bg); color: var(--warn); padding: 2px 10px; border-radius: 999px; }
-  .lead { margin: 16px 0 0; color: #3d3b35; max-width: 90ch; font-size: 15px; }
+  /* Barra superior */
+  .top { position: sticky; top: 0; z-index: 20; background: rgba(245,245,243,.97); border-bottom: 1px solid var(--line); padding: 8px 32px; }
+  .top-row { display: flex; align-items: center; gap: 18px; max-width: 1280px; margin: 0 auto; }
+  .hamb { flex: none; width: 44px; height: 44px; display: grid; align-content: center; justify-items: center; gap: 5px; background: var(--panel); border: 1px solid var(--sand-2); border-radius: 10px; cursor: pointer; }
+  .hamb i { width: 18px; height: 2px; border-radius: 1px; background: var(--ink); }
+  .hamb:hover { background: var(--sand-bg); }
+  .marca { flex: none; display: block; }
+  .logo { height: 52px; width: auto; display: block; }
+  .actual { font-weight: 600; padding-left: 18px; border-left: 1px solid var(--sand-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .ctrl { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+  .ctrl label { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .ctrl[hidden] { display: none; }
+  select { font: inherit; font-weight: 500; color: var(--fg); padding: 9px 34px 9px 12px; border-radius: 10px; border: 1px solid var(--sand-2); background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231c1b18' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center; appearance: none; min-width: 170px; cursor: pointer; }
+  :is(select, button, a, input):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  /* Menú de secciones */
+  .velo { position: fixed; inset: 0; z-index: 30; background: rgba(28,27,24,.38); }
+  .menu { position: fixed; inset: 0 auto 0 0; z-index: 31; width: min(320px, 86vw); background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; transform: translateX(-100%); visibility: hidden; transition: transform .22s ease, visibility 0s .22s; }
+  .menu.abierto { transform: none; visibility: visible; transition: transform .22s ease; box-shadow: 0 0 40px rgba(28,27,24,.18); }
+  .menu-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 14px 24px; border-bottom: 1px solid var(--line); }
+  .menu-top img { height: 56px; }
+  .menu-top button { width: 44px; height: 44px; border: 0; background: none; font-size: 17px; color: var(--muted); cursor: pointer; border-radius: 10px; }
+  .menu-top button:hover { background: var(--sand-bg); color: var(--fg); }
+  .menu-lista { overflow-y: auto; padding: 10px 12px 24px; }
+  .menu-lista p { margin: 16px 12px 4px; font-size: 12px; color: var(--muted); }
+  .menu-lista a { display: block; padding: 10px 12px; border-radius: 10px; color: var(--fg); text-decoration: none; font-size: 15px; font-weight: 500; }
+  .menu-lista a:hover { background: var(--sand-bg); }
+  .menu-lista a[aria-current] { background: var(--ink); color: #fff; }
+  @media (prefers-reduced-motion: reduce) { .menu, .menu.abierto { transition: none; } }
+
+  /* Título de la sección */
+  .intro { margin-bottom: 22px; }
+  .eyebrow { font-size: 12.5px; color: var(--muted); margin: 0; }
+  h1 { font-family: var(--serif); font-size: 38px; line-height: 1.1; font-weight: 600; margin: 2px 0 0; display: inline-block; }
+  .badge { display: inline-block; font-size: 12px; background: var(--warn-bg); color: var(--warn); padding: 3px 11px; border-radius: 999px; margin-left: 12px; vertical-align: 8px; }
+  .badge[hidden] { display: none; }
+  .lead { margin: 8px 0 0; color: #3d3b35; max-width: 85ch; font-size: 15.5px; text-wrap: pretty; }
   .lead b { color: var(--fg); }
-  .tabs { display: flex; gap: 6px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); font: inherit; font-weight: 500; padding: 12px 14px; cursor: pointer; white-space: nowrap; }
-  .tab:hover { color: var(--fg); }
-  .tab[aria-selected="true"] { color: var(--fg); font-weight: 600; border-bottom-color: var(--ink); }
+  .barra { display: flex; align-items: center; gap: 10px 24px; flex-wrap: wrap; margin-bottom: 18px; }
+  .barra .nota { font-size: 12.5px; color: var(--muted); }
+  .barra[hidden], .barra [hidden] { display: none; }
 
   /* Contenido */
-  main { max-width: 1280px; margin: 0 auto; padding: 28px 32px 48px; }
+  main { max-width: 1344px; margin: 0 auto; padding: 26px 32px 56px; }
+  [data-control][hidden] { display: none; }
   section[hidden] { display: none !important; }
   section { display: flex; flex-direction: column; gap: 18px; }
-  h2.sec { font-family: var(--serif); font-size: 22px; font-weight: 600; margin: 10px 0 -4px; display: flex; align-items: baseline; gap: 10px; }
+  h2.sec { font-family: var(--serif); font-size: 22px; font-weight: 600; margin: 10px 0 -4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
   h2.sec:first-child { margin-top: 0; }
   h2.sec small { font-family: var(--sans); font-size: 12px; font-weight: 400; color: var(--muted); }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  section > .aviso { margin-bottom: 0; }
   .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  @media (min-width: 900px) { .grid3.tres { grid-template-columns: repeat(3, 1fr); } }
   .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; min-width: 0; box-shadow: 0 1px 2px rgba(28,27,24,.04); }
   .card h3 { font-size: 14.5px; font-weight: 600; margin: 0 0 2px; }
   .sub { color: var(--muted); font-size: 12.5px; margin: 0 0 12px; }
-  .kpi h3 { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .09em; font-weight: 600; }
+  .kpi h3 { font-size: 13px; color: var(--muted); font-weight: 500; }
   .big { font-size: 30px; font-weight: 600; letter-spacing: -.01em; display: block; margin: 8px 0 6px; line-height: 1.15; }
   .delta { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 22px; }
   .chip { display: inline-block; background: var(--sand-bg); border: 1px solid var(--sand); color: var(--fg); font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
@@ -83,9 +106,10 @@
   .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
   .swl { display: inline-block; width: 16px; border-top: 2px dashed var(--ref); margin-right: 6px; vertical-align: middle; }
   .tw { overflow: auto; max-height: 460px; }
+  .tw:has(.heat) { max-height: 640px; }
   table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
   th, td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { position: sticky; top: 0; background: var(--panel); color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+  th { position: sticky; top: 0; background: var(--panel); color: var(--muted); font-weight: 600; font-size: 12px; white-space: nowrap; }
   tbody tr:hover td { background: #faf9f6; }
   .n { text-align: right; white-space: nowrap; }
   td.ok { color: var(--ok); font-weight: 600; } td.bad { color: var(--bad); font-weight: 600; }
@@ -95,14 +119,11 @@
   tr.sel td { background: var(--sand-bg); font-weight: 600; }
   input[type=search] { font: inherit; padding: 8px 12px; border: 1px solid var(--sand-2); border-radius: 8px; width: 100%; max-width: 320px; margin-bottom: 12px; background: var(--panel); }
   .msg { color: var(--muted); font-size: 13px; }
-  .foot { color: var(--muted); font-size: 12px; margin-top: 28px; }
-  .foot summary { cursor: pointer; font-weight: 500; }
-  .foot li { margin-bottom: 4px; }
   #loading { padding: 60px; text-align: center; color: var(--muted); }
 
   /* Reporte mensual y Negocio */
-  .aviso { background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 10px 14px; font-size: 13px; }
-  .vista { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-bottom: -4px; }
+  .aviso { margin-bottom: 18px; background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 10px 14px; font-size: 13px; }
+  .vista { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
   .seg { display: inline-flex; background: var(--sand-bg); border: 1px solid var(--sand); border-radius: 999px; padding: 3px; }
   .seg button { font: inherit; font-size: 12.5px; border: 0; background: none; color: var(--muted); padding: 6px 14px; border-radius: 999px; cursor: pointer; }
   .seg button[aria-pressed="true"] { background: var(--panel); color: var(--fg); font-weight: 600; box-shadow: 0 1px 2px rgba(28,27,24,.12); }
@@ -117,7 +138,7 @@
   .altas { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px; }
   .altas li { flex-direction: column; gap: 0 !important; }
   .altas li span:last-child { font-size: 12px; }
-  .altas h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+  .altas h4 { margin: 0 0 6px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
   .altas ul { list-style: none; margin: 0; padding: 0; font-size: 13px; }
   .altas li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }
   .altas li span:last-child { white-space: nowrap; color: var(--muted); }
@@ -127,21 +148,21 @@
   .est.bad .chip { background: var(--bad-bg); border-color: var(--bad-bg); color: var(--bad); }
   .est .spark { margin-top: auto; padding-top: 10px; height: 44px; }
   .est .spark svg { display: block; width: 100%; height: 34px; overflow: visible; }
-  .leyenda-est { margin: 0 0 -6px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-  .leyenda-est .pill { margin: 0; }
   .faltan { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: #3d3b35; }
   .faltan li { margin-bottom: 6px; }
 
   @media (max-width: 720px) {
-    .top { padding: 16px 16px 0; }
-    main { padding: 20px 16px 40px; }
-    .brandbox { gap: 14px; }
-    .logo { height: 50px; }
-    .titles { padding-left: 14px; }
-    h1 { font-size: 24px; }
-    .ctrl { width: 100%; }
-    select { width: 100%; }
-    .lead { font-size: 14px; }
+    .top { padding: 8px 12px; }
+    .top-row { gap: 10px; }
+    .logo { height: 42px; }
+    .actual, .ctrl label { display: none; }
+    select { min-width: 0; max-width: 48vw; }
+    main { padding: 18px 16px 40px; }
+    h1 { font-size: 31px; }
+    .badge { margin: 6px 0 0; display: table; }
+    .lead { font-size: 14.5px; }
+    .barra { align-items: flex-start; flex-direction: column; }
+    table.heat td:first-child, table.heat th:first-child { white-space: normal; max-width: 118px; overflow-wrap: anywhere; }
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .grid > .card:only-child { grid-column: 1 / -1; }
     .grid2, .grid3 { grid-template-columns: 1fr; gap: 12px; }
@@ -151,89 +172,264 @@
     .pill { display: table; margin: 6px 0 0; }
   }
   @media (max-width: 380px) { .grid { grid-template-columns: 1fr; } }
-  @media print { .tabs, input[type=search] { display: none; } section[hidden] { display: flex !important; } .tw { max-height: none; } }
+  @media print { .top { position: static; } .hamb, .barra, .menu, .velo, input[type=search] { display: none; } .tw { max-height: none; } .card { break-inside: avoid; } }
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="wrap">
-    <div class="top-row">
-      <div class="brandbox">
-        <img class="logo" src="logo.png" alt="Flowing">
-        <div class="titles">
-          <p class="eyebrow">Catering · Tablero de gestión</p>
-          <h1>Tablero comercial y de control</h1>
-        </div>
-      </div>
-      <div class="ctrl">
-        <label for="mes">Mes analizado</label>
-        <select id="mes" aria-label="Mes analizado"></select>
-        <span class="badge" id="encurso" hidden>Mes en curso: todavía sin ventas ni compras</span>
-      </div>
+  <div class="top-row">
+    <button class="hamb" id="abrir" type="button" aria-label="Abrir el menú de secciones" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+    <a class="marca" href="#resumen" aria-label="Flowing, ir al resumen"><img class="logo" src="logo.png" alt="Flowing"></a>
+    <span class="actual" id="actual">Resumen</span>
+    <div class="ctrl" id="ctrl-mes">
+      <label for="mes">Mes analizado</label>
+      <select id="mes" aria-label="Mes analizado"></select>
     </div>
-    <p class="lead" id="lead">Cargando datos…</p>
-    <nav class="tabs" role="tablist">
-      <button class="tab" role="tab" data-tab="resumen" aria-selected="true">Resumen</button>
-      <button class="tab" role="tab" data-tab="reporte" aria-selected="false">Reporte mensual</button>
-      <button class="tab" role="tab" data-tab="negocio" aria-selected="false">Negocio</button>
-      <button class="tab" role="tab" data-tab="comercial" aria-selected="false">Comercial y rentabilidad</button>
-      <button class="tab" role="tab" data-tab="perdidas" aria-selected="false">Pérdidas</button>
-      <button class="tab" role="tab" data-tab="consumo" aria-selected="false">Consumo interno</button>
-      <button class="tab" role="tab" data-tab="flor" aria-selected="false">Mercadería Flor</button>
-    </nav>
   </div>
 </header>
 
+<div class="velo" id="velo" hidden></div>
+<nav class="menu" id="menu" aria-label="Secciones del tablero" inert>
+  <div class="menu-top"><img src="logo.png" alt="Flowing"><button type="button" id="cerrar" aria-label="Cerrar el menú">✕</button></div>
+  <div class="menu-lista" id="menu-lista"></div>
+</nav>
+
 <main>
-  <div id="loading">Cargando datos del Excel…</div>
+  <div id="loading">Cargando datos…</div>
+  <div class="intro" id="intro" hidden>
+    <p class="eyebrow">Catering · Tablero de gestión</p>
+    <h1 id="titulo">Resumen</h1>
+    <span class="badge" id="encurso" hidden></span>
+    <p class="lead" id="lead"></p>
+  </div>
+  <div class="aviso" id="x-aviso" hidden></div>
+  <div class="barra" id="barra" hidden>
+    <div class="vista" data-en="clientes reporte"><span>Clientes</span><div class="seg" role="group" aria-label="Agrupar clientes"><button data-agr="grupo" aria-pressed="true">Por operador</button><button data-agr="cliente" aria-pressed="false">Como en Fudo</button></div></div>
+    <div class="vista" data-en="ventas clientes productos gastos reporte"><span>Período de los gráficos</span><div class="seg" role="group" aria-label="Período"><button data-per="12" aria-pressed="true">12 meses</button><button data-per="todo" aria-pressed="false">Todo el historial</button></div></div>
+    <span class="nota" data-fuente></span>
+  </div>
 
   <section id="resumen" hidden>
-    <h2 class="sec">Indicadores contra la meta</h2>
-    <div class="grid3">
-      <div class="card kpi ratio" data-ratio="pct_perd_compras"><h3>% Pérdidas / Compras</h3><span class="big">—</span><div class="delta" data-var="pct_perd_compras" data-tipo="pp"></div><div class="bar"><i></i><b></b></div><div class="meta"></div></div>
-      <div class="card kpi ratio" data-ratio="pct_perd_ventas"><h3>% Pérdidas / Ventas</h3><span class="big">—</span><div class="delta" data-var="pct_perd_ventas" data-tipo="pp"></div><div class="bar"><i></i><b></b></div><div class="meta"></div></div>
-      <div class="card kpi ratio" data-ratio="pct_cons_compras"><h3>% Consumo interno / Compras</h3><span class="big">—</span><div class="delta" data-var="pct_cons_compras" data-tipo="pp"></div><div class="bar"><i></i><b></b></div><div class="meta"></div></div>
-    </div>
-    <h2 class="sec">Montos del mes</h2>
+    <h2 class="sec">El negocio <small>Contra el mes anterior: verde mejora, rojo empeora</small></h2>
     <div class="grid">
-      <div class="card kpi"><h3>Ventas totales</h3><span class="big" data-k="ventas">—</span><div class="delta" data-var="ventas"></div></div>
+      <div class="card kpi est" data-n="ventas" data-mejor="sube"><h3>Ventas del mes</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+      <div class="card kpi est" data-n="pedidos" data-mejor="sube"><h3>Cantidad de pedidos</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+      <div class="card kpi est" data-n="ticket" data-mejor="sube"><h3>Ticket promedio</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+      <div class="card kpi est" data-n="gv" data-mejor="baja"><h3>Gastos sobre ventas</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+    </div>
+    <h2 class="sec" data-control>Indicadores contra la meta <small>Verde cumple, rojo no cumple</small></h2>
+    <div class="grid3 tres" data-control>
+      <div class="card kpi ratio" data-ratio="pct_perd_compras"><h3>Pérdidas / Compras</h3><span class="big">—</span><div class="delta" data-var="pct_perd_compras" data-tipo="pp"></div><div class="bar"><i></i><b></b></div><div class="meta"></div></div>
+      <div class="card kpi ratio" data-ratio="pct_perd_ventas"><h3>Pérdidas / Ventas</h3><span class="big">—</span><div class="delta" data-var="pct_perd_ventas" data-tipo="pp"></div><div class="bar"><i></i><b></b></div><div class="meta"></div></div>
+      <div class="card kpi ratio" data-ratio="pct_cons_compras"><h3>Consumo interno / Compras</h3><span class="big">—</span><div class="delta" data-var="pct_cons_compras" data-tipo="pp"></div><div class="bar"><i></i><b></b></div><div class="meta"></div></div>
+    </div>
+    <div class="grid3 tres" data-control>
       <div class="card kpi"><h3>Compras de insumos</h3><span class="big" data-k="compras">—</span><div class="delta" data-var="compras"></div></div>
       <div class="card kpi"><h3>Pérdidas</h3><span class="big" data-k="perdidas">—</span><div class="delta" data-var="perdidas"></div><div class="meta"><span data-k="n_perdidas">—</span> registros</div></div>
       <div class="card kpi"><h3>Consumo interno</h3><span class="big" data-k="consumo">—</span><div class="delta" data-var="consumo"></div><div class="meta"><span data-k="n_consumo">—</span> registros</div></div>
-      <div class="card kpi"><h3>Mercadería Flor</h3><span class="big" data-k="flor">—</span><div class="delta" data-var="flor"></div><div class="meta"><span data-k="n_flor">—</span> registros</div></div>
     </div>
-    <h2 class="sec">Evolución</h2>
     <div class="grid2">
       <div class="card">
-        <h3>% sobre compras de insumos contra la meta</h3>
-        <p class="sub">Puntos rojos: meses por encima de la meta</p>
+        <h3>Pérdidas y consumo sobre compras, contra la meta</h3>
+        <p class="sub">Puntos rojos: meses que no cumplen</p>
         <div class="legend"><span><i class="sw" style="background:var(--c0)"></i>Pérdidas / Compras</span><span><i class="sw" style="background:var(--c1)"></i>Consumo / Compras</span><span><i class="swl"></i>Meta</span></div>
         <div class="chart" id="ch-pct"></div>
       </div>
       <div class="card">
-        <h3>Pérdidas, consumo interno y mercadería Flor por mes</h3>
-        <p class="sub">Montos a costo. * mes en curso (parcial)</p>
-        <div class="legend"><span><i class="sw" style="background:var(--c0)"></i>Pérdidas</span><span><i class="sw" style="background:var(--c1)"></i>Consumo interno</span><span><i class="sw" style="background:var(--c2)"></i>Mercadería Flor</span></div>
+        <h3>Pérdidas y consumo interno por mes</h3>
+        <p class="sub">Montos a costo. * mes en curso</p>
+        <div class="legend"><span><i class="sw" style="background:var(--c0)"></i>Pérdidas</span><span><i class="sw" style="background:var(--c1)"></i>Consumo interno</span></div>
         <div class="chart" id="ch-montos"></div>
       </div>
-      <div class="card" style="grid-column: 1 / -1">
-        <h3>Indicadores mes a mes</h3>
-        <p class="sub">Verde: dentro de la meta. Rojo: por encima. * mes en curso.</p>
-        <div class="tw"><table id="tb-ind"></table></div>
-      </div>
+    </div>
+    <div class="card">
+      <h3>Indicadores mes a mes</h3>
+      <p class="sub">Ventas y compras sin IVA. Verde: cumple la meta. Rojo: no la cumple. * mes en curso</p>
+      <div class="tw"><table id="tb-ind"></table></div>
     </div>
   </section>
 
+  <section id="ventas" hidden>
+    <div class="grid3 tres">
+      <div class="card kpi est" data-n="ventas" data-mejor="sube"><h3>Ventas del mes</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+      <div class="card kpi est" data-n="interanual" data-mejor="sube"><h3>Contra el mismo mes del año anterior</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+      <div class="card kpi est" data-n="real" data-mejor="sube"><h3>Crecimiento sin el aumento de precios</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+      <div class="card kpi est" data-n="acum" data-mejor="sube"><h3>Acumulado del año</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+      <div class="card kpi est" data-n="pedidos" data-mejor="sube"><h3>Cantidad de pedidos</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+      <div class="card kpi est" data-n="ticket" data-mejor="sube"><h3>Ticket promedio</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+    </div>
+    <div class="card">
+      <h3>Ventas por mes, año contra año</h3>
+      <p class="sub">Solo meses completos, en pesos de cada mes. Enero a abril de 2024: total de "VENTA Mensual Fw"</p>
+      <div class="legend" id="lg-anual"></div>
+      <div class="chart" id="ch-anual"></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Cantidad de pedidos por mes</h3><p class="sub">Pedidos cerrados con importe. * mes incompleto</p><div class="chart" id="ch-ped"></div></div>
+      <div class="card"><h3>Ticket por pedido</h3><p class="sub">El mediano es el pedido del medio: no lo mueven unos pocos pedidos muy grandes</p><div class="legend"><span><i class="sw" style="background:var(--c1)"></i>Promedio</span><span><i class="sw" style="background:var(--c0)"></i>Mediano</span></div><div class="chart" id="ch-ticket"></div></div>
+      <div class="card"><h3>Tamaño de los pedidos del mes</h3><p class="sub">Cantidad de pedidos por importe y % de las ventas que explican</p><div class="chart" id="ch-tam"></div></div>
+      <div class="card"><h3>Pedidos por día de la semana</h3><p class="sub">Mes elegido, según la fecha del pedido</p><div class="chart" id="ch-dia"></div></div>
+      <div class="card"><h3>Pedidos por hora de cierre</h3><p class="sub">Mes elegido. El cierre suele coincidir con la entrega</p><div class="chart" id="ch-hora"></div></div>
+      <div class="card"><h3>Personas por pedido</h3><p class="sub">Campo "Personas" de Fudo: confirmá que ahí se carguen los pasajeros antes de usarlo</p><div class="tw"><table id="tb-pax"></table></div></div>
+    </div>
+    <div class="card"><h3>Descuentos y pedidos eliminados</h3><div class="tw"><table id="tb-desc"></table></div></div>
+  </section>
+
+  <section id="clientes" hidden>
+    <div class="grid">
+      <div class="card kpi est" data-n="clientes" data-mejor="sube"><h3>Clientes con compras</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+      <div class="card kpi est" data-n="top3" data-mejor="baja"><h3>Peso de los 3 principales</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+      <div class="card kpi est" data-n="nuevos" data-mejor="sube"><h3>Clientes nuevos</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+      <div class="card kpi est" data-n="perdidos" data-mejor="baja"><h3>Dejaron de comprar (90 días)</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Los 10 principales del mes</h3>
+        <p class="sub" id="n-rank-sub"></p>
+        <div class="tw"><table id="tb-nrank"></table></div>
+      </div>
+      <div class="card">
+        <h3>Altas y bajas del mes</h3>
+        <p class="sub">Comparado con el mes anterior</p>
+        <div id="n-altas"></div>
+      </div>
+      <div class="card">
+        <h3>Concentración de clientes del mes</h3>
+        <p class="sub" id="n-pareto-sub"></p>
+        <div class="chart" id="ch-pareto"></div>
+      </div>
+      <div class="card">
+        <h3>Peso de los principales clientes por mes</h3>
+        <div class="legend"><span><i class="sw" style="background:var(--c1)"></i>3 principales</span><span><i class="sw" style="background:var(--c0)"></i>5 principales</span><span><i class="sw" style="background:var(--c2)"></i>10 principales</span></div>
+        <div class="chart" id="ch-top"></div>
+      </div>
+      <div class="card">
+        <h3>Clientes que dejaron de comprar</h3>
+        <p class="sub" id="n-inact-sub"></p>
+        <div class="tw"><table id="tb-inact"></table></div>
+      </div>
+      <div class="card">
+        <h3>Clientes nuevos por mes</h3>
+        <p class="sub">Primera compra en todo el historial. Como empieza en mayo de 2024, se muestra desde noviembre de 2024</p>
+        <div class="chart" id="ch-nuevos"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Ventas por tipo de cliente</h3>
+      <div id="n-tipos"></div>
+    </div>
+  </section>
+
+  <section id="productos" hidden>
+    <div class="grid3 tres">
+      <div class="card kpi est" data-n="unidades" data-mejor="sube"><h3>Unidades vendidas</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+      <div class="card kpi est" data-n="preciop" data-mejor=""><h3>Aumento de precios en un año</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+      <div class="card kpi est" data-n="traslados" data-mejor=""><h3>Traslados sobre ventas</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+    </div>
+    <div class="card">
+      <h3>Productos más vendidos del mes</h3>
+      <p class="sub" id="p-top-sub"></p>
+      <input type="search" data-q="prod" placeholder="Buscar producto">
+      <div class="tw"><table id="tb-prod"></table></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Productos que más cambiaron</h3><p class="sub" id="p-var-sub"></p><div class="chart" id="ch-pvar"></div></div>
+      <div class="card"><h3>Ventas por categoría</h3><p class="sub">Mes elegido. Traslados: cargo por llevar el pedido al avión</p><div class="chart" id="ch-mix"></div></div>
+      <div class="card"><h3>Unidades vendidas por mes</h3><p class="sub">Todos los productos, traslados incluidos. Sin datos de mayo a noviembre de 2024</p><div class="chart" id="ch-uni"></div></div>
+      <div class="card"><h3>De dónde viene el crecimiento</h3><p class="sub">Contra el mismo mes del año anterior</p><div class="legend"><span><i class="sw" style="background:var(--c1)"></i>Ventas</span><span><i class="sw" style="background:var(--c0)"></i>Precios de Flowing</span></div><div class="chart" id="ch-pq"></div></div>
+    </div>
+    <div class="card"><h3>Los 15 productos principales, mes a mes</h3><p class="sub" id="p-heat-sub"></p><div class="tw"><table id="tb-pheat" class="heat"></table></div></div>
+  </section>
+
+  <section id="gastos" hidden>
+    <div class="grid3 tres">
+      <div class="card kpi est" data-n="gastos" data-mejor="baja"><h3>Gastos del mes</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+      <div class="card kpi est" data-n="gv" data-mejor="baja"><h3>Gastos sobre ventas</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+      <div class="card kpi est" data-n="mGas" data-mejor="sube"><h3>Queda después de todos los gastos</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+      <div class="card kpi est" data-n="compras" data-mejor="baja"><h3>Compras de insumos</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+      <div class="card kpi est" data-n="cv" data-mejor="baja"><h3>Compras sobre ventas</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+      <div class="card kpi est" data-n="mIns" data-mejor="sube"><h3>Margen sobre insumos</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Ventas, insumos y gastos por mes</h3>
+        <p class="sub">Sin IVA. * mes incompleto</p>
+        <div class="legend"><span><i class="sw" style="background:var(--c1)"></i>Ventas</span><span><i class="sw" style="background:var(--c0)"></i>Insumos</span><span><i class="sw" style="background:var(--c2)"></i>Total de gastos</span></div>
+        <div class="chart" id="ch-vcg"></div>
+      </div>
+      <div class="card">
+        <h3>Gastos sobre ventas por mes</h3>
+        <p class="sub" id="n-gv-sub"></p>
+        <div class="legend"><span><i class="sw" style="background:var(--c2)"></i>Todos los gastos</span><span><i class="sw" style="background:var(--c1)"></i>Sin la obra del local nuevo</span></div>
+        <div class="chart" id="ch-gv"></div>
+      </div>
+      <div class="card"><h3>En qué se gasta</h3><p class="sub">Gastos del mes elegido por rubro</p><div class="chart" id="ch-rub"></div></div>
+      <div class="card"><h3>Compras de insumos sobre ventas por mes</h3><p class="sub">Si sube, cada peso vendido deja menos margen</p><div class="chart" id="ch-cv"></div></div>
+      <div class="card"><h3>Top 5 proveedores del mes</h3><p class="sub" id="n-top5p-sub"></p><div class="tw"><table id="tb-top5p"></table></div></div>
+      <div class="card"><h3>Gastos por proveedor</h3><p class="sub">Mes elegido, 12 principales</p><div class="chart" id="ch-prov"></div></div>
+    </div>
+    <div class="card">
+      <h3>Precios pagados por los insumos</h3>
+      <p class="sub" id="g-pre-sub"></p>
+      <input type="search" data-q="precios" placeholder="Buscar insumo">
+      <div class="tw"><table id="tb-precios"></table></div>
+    </div>
+    <div class="card"><h3>Rubros principales, mes a mes</h3><p class="sub">Los 10 de mayor gasto del período. Cuanto más intenso, mayor gasto</p><div class="tw"><table id="tb-rubm" class="heat"></table></div></div>
+    <div class="card"><h3>Los 5 proveedores principales, mes a mes</h3><p class="sub">Los del mes elegido, con su gasto en cada mes</p><div class="tw"><table id="tb-provm" class="heat"></table></div></div>
+  </section>
+
+  <section id="eventos" hidden>
+    <div class="grid" id="e-kpi"></div>
+    <div class="card">
+      <h3>Cotizaciones de 2026</h3>
+      <p class="sub">Una fila por hoja de "Costos Eventos 2026". Un mismo evento puede tener varias versiones. Importes sin IVA</p>
+      <input type="search" data-q="eventos" placeholder="Buscar evento">
+      <div class="tw"><table id="tb-ev"></table></div>
+    </div>
+  </section>
+
+  <section id="perdidas" hidden>
+    <div class="grid3 tres">
+      <div class="card kpi"><h3>Pérdidas del mes</h3><span class="big" data-k="perdidas">—</span><div class="delta" data-var="perdidas"></div><div class="meta"><span data-k="n_perdidas">—</span> registros</div></div>
+      <div class="card kpi ratio" data-ratio="pct_perd_compras"><h3>Pérdidas / Compras</h3><span class="big">—</span><div class="delta" data-var="pct_perd_compras" data-tipo="pp"></div><div class="bar"><i></i><b></b></div><div class="meta"></div></div>
+      <div class="card kpi ratio" data-ratio="pct_perd_ventas"><h3>Pérdidas / Ventas</h3><span class="big">—</span><div class="delta" data-var="pct_perd_ventas" data-tipo="pp"></div><div class="bar"><i></i><b></b></div><div class="meta"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Por categoría de producto</h3><p class="sub">Monto a costo y % del total del mes</p><div class="chart" id="ch-cat"></div></div>
+      <div class="card"><h3>Por motivo</h3><p class="sub">Monto a costo y % del total del mes</p><div class="chart" id="ch-estado"></div></div>
+      <div class="card"><h3>Por responsable</h3><p class="sub">Quién registró la pérdida</p><div class="chart" id="ch-resp"></div></div>
+      <div class="card"><h3>Top 10 productos</h3><p class="sub">Los que más pesaron en el mes</p><div class="tw"><table id="tb-topp"></table></div></div>
+    </div>
+    <div class="card"><h3>Pérdidas por categoría, mes a mes</h3><p class="sub">* mes en curso</p><div class="tw"><table id="tb-pcat" class="heat"></table></div></div>
+    <div class="card"><h3>Registro de pérdidas del mes</h3><input type="search" data-q="perdidas" placeholder="Buscar producto, categoría o responsable"><div class="tw"><table id="tb-regp"></table></div></div>
+  </section>
+
+  <section id="consumo" hidden>
+    <div class="grid3">
+      <div class="card kpi"><h3>Consumo interno del mes</h3><span class="big" data-k="consumo">—</span><div class="delta" data-var="consumo"></div><div class="meta"><span data-k="n_consumo">—</span> registros</div></div>
+      <div class="card kpi ratio" data-ratio="pct_cons_compras"><h3>Consumo interno / Compras</h3><span class="big">—</span><div class="delta" data-var="pct_cons_compras" data-tipo="pp"></div><div class="bar"><i></i><b></b></div><div class="meta"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Por responsable</h3><p class="sub">Monto a costo y % del total del mes</p><div class="chart" id="ch-cresp"></div></div>
+      <div class="card"><h3>Top 10 productos consumidos</h3><div class="tw"><table id="tb-topc"></table></div></div>
+    </div>
+    <div class="card"><h3>Consumo por responsable, mes a mes</h3><p class="sub">* mes en curso</p><div class="tw"><table id="tb-cres" class="heat"></table></div></div>
+    <div class="card"><h3>Registro de consumo interno del mes</h3><input type="search" data-q="consumo" placeholder="Buscar producto o responsable"><div class="tw"><table id="tb-regc"></table></div></div>
+  </section>
+
   <section id="reporte" hidden>
-    <div class="aviso" id="r-aviso" hidden></div>
     <div class="grid">
       <div class="card kpi"><h3>Ventas del mes</h3><span class="big" id="r-ventas">—</span><div class="delta" data-fv="ventas"></div></div>
       <div class="card kpi"><h3>Pedidos</h3><span class="big" id="r-pedidos">—</span><div class="delta" data-fv="pedidos"></div></div>
-      <div class="card kpi"><h3>Ticket promedio por pedido</h3><span class="big" id="r-ticket">—</span><div class="delta" data-fv="ticket"></div></div>
+      <div class="card kpi"><h3>Ticket promedio</h3><span class="big" id="r-ticket">—</span><div class="delta" data-fv="ticket"></div></div>
       <div class="card kpi"><h3>Clientes con compras</h3><span class="big" id="r-clientes">—</span><div class="delta" data-fv="clientes"></div></div>
       <div class="card kpi"><h3>Peso de los 5 primeros</h3><span class="big" id="r-top5">—</span><div class="delta" data-fv="top5" data-tipo="pp"></div></div>
     </div>
-    <div class="vista"><span>Ver clientes:</span><div class="seg" role="group" aria-label="Agrupar clientes"><button data-agr="cliente" aria-pressed="true">Como figuran en Fudo</button><button data-agr="grupo" aria-pressed="false">Agrupados por operador</button></div></div>
+    <div class="card">
+      <h3>Todos los meses</h3>
+      <p class="sub">Ventas y gastos sin IVA. "Año ant.": contra el mismo mes del año anterior. * mes incompleto</p>
+      <div class="tw"><table id="tb-meses"></table></div>
+    </div>
     <div class="card">
       <h3>Ranking de clientes del mes</h3>
       <p class="sub" id="r-rank-sub"></p>
@@ -241,19 +437,9 @@
     </div>
     <div class="grid2">
       <div class="card">
-        <h3>Principales variaciones contra el mes anterior</h3>
+        <h3>Clientes que más cambiaron contra el mes anterior</h3>
         <p class="sub">Diferencia de ventas en pesos. <i class="sw" style="background:var(--c1)"></i>creció <i class="sw" style="background:var(--c0);margin-left:8px"></i>cayó</p>
         <div class="chart" id="ch-var"></div>
-      </div>
-      <div class="card">
-        <h3>Altas y bajas de clientes</h3>
-        <p class="sub">Comparado con el mes anterior</p>
-        <div id="altas"></div>
-      </div>
-      <div class="card">
-        <h3>Ventas totales por mes</h3>
-        <p class="sub">Según los exports de ventas de Fudo</p>
-        <div class="chart" id="ch-fv"></div>
       </div>
       <div class="card">
         <h3>Clientes con compras por mes</h3>
@@ -263,201 +449,60 @@
     </div>
     <div class="card">
       <h3>Evolución mes a mes por cliente</h3>
-      <p class="sub">Ventas de cada cliente por mes. Cuanto más intenso el color, más vendió. Ordenado por el mes elegido.</p>
+      <p class="sub">Cuanto más intenso el color, más vendió. Ordenado por el mes elegido</p>
       <input type="search" data-q="heat" placeholder="Buscar cliente">
       <div class="tw"><table id="tb-heat" class="heat"></table></div>
     </div>
   </section>
 
-  <section id="negocio" hidden>
-    <div class="aviso" id="n-aviso" hidden></div>
-    <p class="sub leyenda-est"><span class="pill ok">▲ Mejora</span> <span class="pill bad">▼ Empeora</span> contra el mes anterior. Fuente: exports de Fudo. La línea chica de cada tarjeta muestra los últimos meses.</p>
-
-    <h2 class="sec">Ventas <small>¿Cómo viene el mes?</small></h2>
-    <div class="grid">
-      <div class="card kpi est" data-n="ventas" data-mejor="sube"><h3>Ventas del mes</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
-      <div class="card kpi est" data-n="var_ventas" data-mejor="sube"><h3>Variación contra el mes anterior</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
-      <div class="card kpi est" data-n="acum" data-mejor="neutro"><h3>Acumulado del año</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
-      <div class="card kpi est" data-n="ticket" data-mejor="sube"><h3>Ticket promedio</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
-      <div class="card kpi est" data-n="pedidos" data-mejor="sube"><h3>Cantidad de pedidos</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
-    </div>
-
-    <h2 class="sec">Gastos <small>Todo lo cargado en Fudo, incluidos los que no son insumos</small></h2>
-    <div class="grid3">
-      <div class="card kpi est" data-n="gastos" data-mejor="baja"><h3>Gastos del mes</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
-      <div class="card kpi est" data-n="var_gastos" data-mejor="baja"><h3>Variación contra el mes anterior</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
-      <div class="card kpi est" data-n="gv" data-mejor="baja"><h3>Gastos sobre ventas</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
-    </div>
-    <div class="grid2">
-      <div class="card"><h3>Top 5 proveedores del mes</h3><p class="sub" id="n-top5p-sub"></p><div class="tw"><table id="tb-top5p"></table></div></div>
-      <div class="card"><h3>Evolución mensual de los gastos</h3><p class="sub">Total cargado en Fudo por mes</p><div class="chart" id="ch-gm"></div></div>
-      <div class="card"><h3>Gastos sobre ventas por mes</h3><p class="sub">Gastos del mes / ventas del mes</p><div class="chart" id="ch-gv"></div></div>
-      <div class="card"><h3>Los 5 proveedores principales, mes a mes</h3><p class="sub">Los del mes elegido, con su gasto en cada mes</p><div class="tw"><table id="tb-provm" class="heat"></table></div></div>
-    </div>
-
-    <h2 class="sec">A quién le vende Flowing <small>Ranking, concentración y altas y bajas</small></h2>
-    <div class="vista"><span>Ver clientes:</span><div class="seg" role="group" aria-label="Agrupar clientes"><button data-agr="cliente" aria-pressed="true">Como figuran en Fudo</button><button data-agr="grupo" aria-pressed="false">Agrupados por operador</button></div></div>
-    <div class="grid">
-      <div class="card kpi est" data-n="clientes" data-mejor="sube"><h3>Clientes con compras</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
-      <div class="card kpi est" data-n="top3" data-mejor="baja"><h3>Peso de los 3 principales</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
-      <div class="card kpi est" data-n="nuevos" data-mejor="sube"><h3>Clientes nuevos</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
-      <div class="card kpi est" data-n="perdidos" data-mejor="baja"><h3>Dejaron de comprar</h3><span class="big">—</span><div class="delta"></div><div class="spark"></div></div>
-    </div>
-    <div class="grid2">
-      <div class="card">
-        <h3>Ranking de clientes del mes</h3>
-        <p class="sub" id="n-rank-sub"></p>
-        <div class="tw"><table id="tb-nrank"></table></div>
-      </div>
-      <div class="card">
-        <h3>Clientes nuevos y que dejaron de comprar</h3>
-        <p class="sub" id="n-altas-sub">Comparado con el mes anterior</p>
-        <div id="n-altas"></div>
-      </div>
-      <div class="card">
-        <h3>Concentración de clientes del mes</h3>
-        <p class="sub" id="n-pareto-sub">% acumulado de las ventas, con los clientes ordenados de mayor a menor</p>
-        <div class="chart" id="ch-pareto"></div>
-      </div>
-      <div class="card">
-        <h3>Peso de los principales clientes por mes</h3>
-        <div class="legend"><span><i class="sw" style="background:var(--c1)"></i>3 principales</span><span><i class="sw" style="background:var(--c0)"></i>5 principales</span><span><i class="sw" style="background:var(--c2)"></i>10 principales</span></div>
-        <div class="chart" id="ch-top"></div>
-      </div>
-      <div class="card" style="grid-column: 1 / -1">
-        <h3>Ventas por tipo de cliente</h3>
-        <div id="n-tipos"></div>
-      </div>
-    </div>
-    <h2 class="sec">Pedidos <small>Volumen, valor y cuándo se entregan</small></h2>
-    <div class="grid2">
-      <div class="card"><h3>Cantidad de pedidos por mes</h3><p class="sub">Pedidos cerrados con importe</p><div class="chart" id="ch-ped"></div></div>
-      <div class="card"><h3>Ticket promedio por pedido</h3><p class="sub">Ventas del mes / cantidad de pedidos</p><div class="chart" id="ch-ticket"></div></div>
-      <div class="card"><h3>Tamaño de los pedidos del mes</h3><p class="sub">Cantidad de pedidos por rango de importe y % de las ventas que explican</p><div class="chart" id="ch-tam"></div></div>
-      <div class="card"><h3>Pedidos por día de la semana</h3><p class="sub">Mes elegido, según la fecha de cierre del pedido en Fudo</p><div class="chart" id="ch-dia"></div></div>
-      <div class="card"><h3>Pedidos por hora de cierre</h3><p class="sub">Mes elegido. El cierre suele coincidir con la entrega; sirve para planificar turnos</p><div class="chart" id="ch-hora"></div></div>
-      <div class="card"><h3>Personas por pedido</h3><p class="sub">Campo "Personas" de Fudo. Sirve si ahí se cargan los pasajeros de cada vuelo: confirmalo antes de usarlo</p><div class="tw"><table id="tb-pax"></table></div></div>
-    </div>
-    <h2 class="sec">Productos, gastos y margen <small>Según los exports de Fudo</small></h2>
-    <div class="grid2">
-      <div class="card"><h3>Ventas por categoría de producto</h3><p class="sub">Mes elegido. Traslados = cargo por llevar el pedido al avión</p><div class="chart" id="ch-mix"></div></div>
-      <div class="card"><h3>Gastos por proveedor</h3><p class="sub">Mes elegido, 12 principales. "(no insumo)": proveedores que no cuentan como compra de insumos</p><div class="chart" id="ch-prov"></div></div>
-      <div class="card">
-        <h3>Ventas, compras de insumos y gastos por mes</h3>
-        <div class="legend"><span><i class="sw" style="background:var(--c1)"></i>Ventas</span><span><i class="sw" style="background:var(--c0)"></i>Compras de insumos</span><span><i class="sw" style="background:var(--c2)"></i>Total gastos cargados</span></div>
-        <div class="chart" id="ch-vcg"></div>
-      </div>
-      <div class="card">
-        <h3>Margen por mes</h3>
-        <p class="sub">No descuenta sueldos ni gastos que no se cargan en Fudo</p>
-        <div class="legend"><span><i class="sw" style="background:var(--c0)"></i>Sobre compras de insumos</span><span><i class="sw" style="background:var(--c2)"></i>Sobre todos los gastos cargados</span></div>
-        <div class="chart" id="ch-marg"></div>
-      </div>
-      <div class="card"><h3>Descuentos y pedidos eliminados</h3><div class="tw"><table id="tb-desc"></table></div></div>
-      <div class="card"><h3>Fudo contra el Excel de control</h3><p class="sub">Las dos fuentes no siempre coinciden. Las otras pestañas usan el Excel; esta y Reporte mensual, Fudo</p><div class="tw"><table id="tb-conc"></table></div></div>
+  <section id="datos" hidden>
+    <div class="aviso" id="c-aviso" hidden></div>
+    <div class="card"><h3>Control entre fuentes</h3><p class="sub">Ventas sin IVA de Fudo y del libro contra el Excel de control, e insumos del libro contra las compras del Excel</p><div class="tw"><table id="tb-conc"></table></div></div>
+    <div class="card"><h3>Pedidos y ventas contra "VENTA Mensual Fw"</h3><p class="sub">Segunda planilla con el conteo de pedidos y la facturación de cada mes. Sirve para ver si faltan o sobran</p><div class="tw"><table id="tb-vm"></table></div></div>
+    <div class="card">
+      <h3>Qué datos faltan</h3>
+      <ul class="faltan">
+        <li><b>Inflación:</b> el crecimiento sin precios usa los aumentos propios de Flowing. Para medir contra la inflación general hace falta sumar el IPC del INDEC de todo el período.</li>
+        <li><b>Productos vendidos de mayo a noviembre de 2024:</b> no están en ningún archivo. De diciembre de 2023 a abril de 2024 hay unidades, pero no importes.</li>
+        <li><b>Hora de cierre, personas y descuentos antes de agosto de 2026:</b> se completan con los exportes de ventas de Fudo de esos meses.</li>
+        <li><b>Precios pagados por insumo antes de agosto de 2026:</b> se completan con los exportes de gastos de Fudo.</li>
+        <li><b>Pérdidas y consumo interno antes de agosto de 2026:</b> el Excel de control empieza ese mes.</li>
+        <li><b>Tipo de cliente</b> (operador, FBO, broker, dueño): completá la columna "Tipo" de <i>Clientes - grupos y tipos.csv</i>.</li>
+        <li><b>Margen por producto, cliente o pedido:</b> falta el costo de cada plato (receta o costo estándar).</li>
+        <li><b>Eventos concretados:</b> la planilla de eventos no dice cuáles se vendieron ni a cuánto. Haría falta una columna con el estado y el importe final.</li>
+        <li><b>Cobranzas:</b> los saldos por cliente del libro ("RESUMEN CLIENTES") dan error (#N/A). Hay que reparar esa fórmula.</li>
+      </ul>
     </div>
     <div class="card">
-      <h3>Qué datos faltan para más análisis</h3>
+      <h3>Cómo se calcula cada número</h3>
       <ul class="faltan">
-        <li><b>Estacionalidad:</b> hay solo <span id="n-meses">—</span> meses de Fudo. Para ver la estacionalidad hacen falta al menos 12; el gráfico se arma solo cuando estén los exports.</li>
-        <li><b>Tipo de cliente</b> (operador, FBO, broker, dueño): no está en Fudo. Completá la columna "Tipo" de <i>Clientes - grupos y tipos.csv</i> (carpeta Automatizacion Fudo).</li>
-        <li><b>Margen por cliente o por pedido:</b> falta el costo de cada producto vendido (receta o costo estándar). Fudo trae lo que se compró, no lo que lleva cada plato.</li>
-        <li><b>Aeropuerto, matrícula y fecha del vuelo:</b> a veces están escritos en el comentario del pedido, pero no en un campo fijo. Si se cargan siempre igual, se pueden analizar.</li>
-        <li><b>Cobranzas:</b> todo se vende en cuenta corriente y los exports no dicen cuándo paga cada cliente. Para ver los días de cobro y la deuda vencida, hace falta el reporte de cuentas corrientes.</li>
-        <li><b>Pedidos cancelados o perdidos y su motivo:</b> solo aparecen los "eliminados", sin motivo.</li>
+        <li><b>Ventas:</b> sin IVA. De los exportes de Fudo cuando el mes está completo; los demás meses, del libro "FLOWING ADMINISTRACIÓN". Cada mes usa una sola fuente. No incluyen IVA, comisiones ni recargos. <span id="act-fudo"></span></li>
+        <li><b>Pedidos y ticket:</b> pedidos cerrados con importe mayor a $0. Ticket promedio = ventas / pedidos. De mayo a agosto de 2024 al libro le faltan pedidos, así que el ticket de esos meses queda algo alto.</li>
+        <li><b>Compras de insumos:</b> rubro "Materia Prima" del libro, sin IVA.</li>
+        <li><b>Gastos sobre ventas:</b> todos los egresos del libro sin IVA (sueldos, cargas, alquiler, impuestos y obra incluidos) dividido las ventas sin IVA. No incluye retiros de dividendos.</li>
+        <li><b>Pérdidas y consumo interno:</b> suma de cantidad × costo unitario de cada registro del Excel "Control INDICADORES OK". <span id="act"></span> Las metas salen de su hoja TOTAL OK.</li>
+        <li><b>Mes en curso:</b> las ventas se comparan contra los mismos días del mes y del año anterior. Pérdidas / Ventas usa las ventas hasta el último día con pérdidas cargadas. Lo que depende de gastos o compras se calcula al cerrar el mes.</li>
+        <li><b>Aumento de precios:</b> mediana de la variación del precio de los productos vendidos en los dos meses (3 unidades o más). Crecimiento sin precios = (1 + variación de ventas) / (1 + aumento de precios) − 1. Antes de octubre de 2025, la planilla trae precios de lista.</li>
+        <li><b>Productos:</b> exporte de Fudo desde agosto de 2026; antes, "VENTA Mensual Fw". Su total puede diferir un poco de las ventas del mes.</li>
+        <li><b>Cliente nuevo:</b> primera compra en todo el historial. <b>Dejó de comprar:</b> 90 días o más sin pedidos. Los grupos salen de "Clientes - grupos y tipos.csv".</li>
       </ul>
     </div>
   </section>
-
-  <section id="comercial" hidden>
-    <div class="grid">
-      <div class="card kpi"><h3>Ventas del mes</h3><span class="big" id="c-ventas">—</span><div class="delta" data-var="ventas"></div></div>
-      <div class="card kpi"><h3>Compras de insumos</h3><span class="big" id="c-compras">—</span><div class="delta" data-var="compras"></div></div>
-      <div class="card kpi"><h3>Compras / Ventas</h3><span class="big" id="c-cv">—</span><div class="delta" data-var="cv" data-tipo="pp"></div></div>
-      <div class="card kpi"><h3>Margen sobre insumos</h3><span class="big" id="c-margen">—</span><div class="delta" data-var="margen" data-tipo="pp"></div><div class="meta">Ventas menos compras de insumos. No incluye sueldos ni gastos fijos.</div></div>
-    </div>
-    <div class="grid2">
-      <div class="card">
-        <h3>Ventas totales y compras de insumos por mes</h3>
-        <div class="legend"><span><i class="sw" style="background:var(--c1)"></i>Ventas</span><span><i class="sw" style="background:var(--c0)"></i>Compras de insumos</span></div>
-        <div class="chart" id="ch-vc"></div>
-      </div>
-      <div class="card">
-        <h3>Compras de insumos como % de las ventas</h3>
-        <p class="sub">Si sube, cada peso vendido deja menos margen</p>
-        <div class="chart" id="ch-cv"></div>
-      </div>
-      <div class="card">
-        <h3>Variaciones mes a mes</h3>
-        <div class="tw"><table id="tb-var"></table></div>
-      </div>
-      <div class="card">
-        <h3>Ventas por cliente</h3>
-        <p class="msg">El Excel de control no tiene las ventas separadas por cliente, así que esta parte todavía no se puede mostrar sin inventar datos. Se completa con el reporte de ventas de Fudo, que sí trae la columna "Cliente".</p>
-      </div>
-    </div>
-    <div class="card">
-      <h3>Evolución de costos unitarios de insumos</h3>
-      <p class="sub">Costo unitario cargado en los registros del Excel (pérdidas, consumo interno y Flor): primer mes contra último mes con dato. Las subas o bajas de más de 50% pueden ser errores de carga y conviene revisarlas.</p>
-      <input type="search" data-q="precios" placeholder="Buscar insumo">
-      <div class="tw"><table id="tb-precios"></table></div>
-    </div>
-  </section>
-
-  <section id="perdidas" hidden>
-    <div class="grid">
-      <div class="card kpi"><h3>Pérdidas del mes</h3><span class="big" data-k="perdidas">—</span><div class="delta" data-var="perdidas"></div><div class="meta"><span data-k="n_perdidas">—</span> registros</div></div>
-    </div>
-    <div class="grid2">
-      <div class="card"><h3>Por categoría de producto</h3><p class="sub">Monto a costo y % del total del mes</p><div class="chart" id="ch-cat"></div></div>
-      <div class="card"><h3>Por motivo</h3><p class="sub">Monto a costo y % del total del mes</p><div class="chart" id="ch-estado"></div></div>
-      <div class="card"><h3>Por responsable</h3><p class="sub">Quién registró la pérdida</p><div class="chart" id="ch-resp"></div></div>
-      <div class="card"><h3>Top 10 productos</h3><p class="sub">Los que más pesaron en el mes</p><div class="tw"><table id="tb-topp"></table></div></div>
-    </div>
-    <div class="card"><h3>Registro de pérdidas del mes</h3><input type="search" data-q="perdidas" placeholder="Buscar producto, categoría o responsable"><div class="tw"><table id="tb-regp"></table></div></div>
-  </section>
-
-  <section id="consumo" hidden>
-    <div class="grid">
-      <div class="card kpi"><h3>Consumo interno del mes</h3><span class="big" data-k="consumo">—</span><div class="delta" data-var="consumo"></div><div class="meta"><span data-k="n_consumo">—</span> registros</div></div>
-    </div>
-    <div class="grid2">
-      <div class="card"><h3>Por responsable</h3><p class="sub">Monto a costo y % del total del mes</p><div class="chart" id="ch-cresp"></div></div>
-      <div class="card"><h3>Top 10 productos consumidos</h3><div class="tw"><table id="tb-topc"></table></div></div>
-    </div>
-    <div class="card"><h3>Registro de consumo interno del mes</h3><input type="search" data-q="consumo" placeholder="Buscar producto o responsable"><div class="tw"><table id="tb-regc"></table></div></div>
-  </section>
-
-  <section id="flor" hidden>
-    <div class="grid">
-      <div class="card kpi"><h3>Mercadería Flor del mes</h3><span class="big" data-k="flor">—</span><div class="delta" data-var="flor"></div><div class="meta"><span data-k="n_flor">—</span> registros</div></div>
-    </div>
-    <div class="grid2">
-      <div class="card"><h3>Total por mes</h3><p class="sub">* mes en curso (parcial)</p><div class="chart" id="ch-flor"></div></div>
-      <div class="card"><h3>Top 10 productos</h3><div class="tw"><table id="tb-topf"></table></div></div>
-    </div>
-    <div class="card"><h3>Registro de mercadería Flor del mes</h3><div class="tw"><table id="tb-regf"></table></div></div>
-  </section>
-
-  <details class="foot" id="notas" hidden>
-    <summary>Cómo se calcula cada número</summary>
-    <ul>
-      <li>Todos los datos salen del Excel "Control INDICADORES OK" de Google Drive (foto del día indicado abajo). <span id="act"></span></li>
-      <li>Ventas totales: hoja TOTAL OK. Compras de insumos: fila 7 de la hoja % TOTAL. Metas: objetivos de la hoja TOTAL OK.</li>
-      <li>Pérdidas, consumo interno y mercadería Flor: suma de cantidad × costo unitario de cada registro de sus hojas.</li>
-      <li>Margen sobre insumos = (ventas − compras de insumos) / ventas. Es un margen bruto aproximado: no descuenta sueldos, alquiler ni otros gastos.</li>
-      <li>Variación contra el mes anterior: en montos, % de cambio; en porcentajes, diferencia en puntos porcentuales (pp). Si el mes elegido está en curso, la comparación es parcial.</li>
-      <li>Verde significa que el indicador está dentro de la meta; rojo, que la supera.</li>
-      <li>Reporte mensual y Negocio: salen de los exports de Fudo de la carpeta "Exportes Fudo". <span id="act-fudo"></span> Se cuentan los pedidos cerrados con importe mayor a $0 (no los eliminados). El mes de cada pedido es el de su fecha de cierre.</li>
-      <li>Compras de insumos (Fudo) = todos los gastos del mes menos los proveedores marcados como "no insumo" en fudo_config.ini. Los grupos por operador salen de "Clientes - grupos y tipos.csv".</li>
-    </ul>
-  </details>
 </main>
 
 <script>
 const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const C = ['var(--c0)','var(--c1)','var(--c2)'];
-const S = { mes: null, q: {} };
+const S = { mes: null, q: {}, agr: 'grupo', per: '12', tab: 'resumen' };
+// Secciones del menú, en orden
+const SEC = [
+  ['Panorama', [['resumen', 'Resumen'], ['reporte', 'Reporte mensual']]],
+  ['Negocio', [['ventas', 'Ventas y pedidos'], ['clientes', 'Clientes'], ['productos', 'Productos'], ['gastos', 'Gastos y rentabilidad'], ['eventos', 'Cotizaciones de eventos']]],
+  ['Control interno', [['perdidas', 'Pérdidas'], ['consumo', 'Consumo interno']]],
+  ['Información', [['datos', 'Datos y controles']]],
+];
+const TIT = Object.fromEntries(SEC.flatMap(g => g[1]));
+const PARC = m => ((window.__FUDO || {}).parciales || {})[m] || null;
 let D = null, IND = [];
 const label = m => { const [y, mm] = String(m).split('-'); return MESES[+mm - 1] + ' ' + y; };
 const pesos = v => v == null || isNaN(v) ? '—' : '$' + Math.round(v).toLocaleString('es-AR');
@@ -469,6 +514,9 @@ const corto = v => {
 };
 const pct = v => v == null || isNaN(v) ? '—' : (v * 100).toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
 const pp = v => (v * 100).toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' pp';
+const dos = v => (v * 100).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pp2 = v => dos(v) + ' pp', pct2 = v => v == null || isNaN(v) ? '—' : dos(v) + '%';
+const frase = t => t ? t[0].toUpperCase() + t.slice(1).toLowerCase() : '';
 const nf = v => v == null || v === '' || isNaN(v) ? '' : Number(v).toLocaleString('es-AR', { maximumFractionDigits: 3 });
 const fecha = s => { if (!s) return ''; const [y, m, d] = String(s).slice(0, 10).split('-'); return `${d}/${m}/${y}`; };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -476,22 +524,26 @@ const META = k => D.metas[{ pct_perd_compras: 'Pérdidas / Compras', pct_perd_ve
 const sumMes = (rows, m) => rows.filter(r => r.mes === m).reduce((a, r) => a + (+r.costo_total || 0), 0);
 const delMes = (rows) => rows.filter(r => r.mes === S.mes);
 
+// Ventas y compras salen de Fudo y del libro, sin IVA y con un solo criterio. El Excel de control aporta
+// pérdidas, consumo y metas; sus ventas y compras (xv, xc) quedan solo para "Datos y controles".
 function calcular() {
+  const F = FU() || { ventas: {}, egresos: {} };
   IND = D.mensual.map(m => {
-    const ventas = m.ventas === '' || m.ventas == null ? null : +m.ventas;
-    const compras = m.compras === '' || m.compras == null ? null : +m.compras;
-    const perd = Math.round(sumMes(D.perdidas, m.mes)), cons = Math.round(sumMes(D.consumo, m.mes)), fl = Math.round(sumMes(D.flor, m.mes));
-    const cv = ventas && compras != null ? compras / ventas : null;
-    return { mes: m.mes, ventas, compras, perdidas: perd, consumo: cons, flor: fl,
-      n_perdidas: D.perdidas.filter(r => r.mes === m.mes).length, n_consumo: D.consumo.filter(r => r.mes === m.mes).length, n_flor: D.flor.filter(r => r.mes === m.mes).length,
-      pct_perd_compras: compras ? perd / compras : null, pct_perd_ventas: ventas ? perd / ventas : null, pct_cons_compras: compras ? cons / compras : null,
-      cv, margen: cv == null ? null : 1 - cv,
-      cerrado: ventas != null };
+    const num = v => v === '' || v == null ? null : +v, mes = m.mes, par = PARC(mes);
+    const P = D.perdidas.filter(r => r.mes === mes), Co = D.consumo.filter(r => r.mes === mes), eg = (F.egresos || {})[mes];
+    const ventas = F.ventas[mes] ? sumaV(mes) : num(m.ventas), compras = eg ? eg.rubros['Materia Prima'] || 0 : num(m.compras);
+    const perd = Math.round(sumMes(P, mes)), cons = Math.round(sumMes(Co, mes));
+    const hasta = par ? d3.max([...P, ...Co], r => r.fecha) || null : null, dia = hasta ? +hasta.slice(8, 10) : null;
+    const vp = dia ? sumaV(mes, dia) : ventas, cc = par ? null : compras;   // mes en curso: mismos días, y compras recién al cierre
+    return { mes, ventas, compras, xv: num(m.ventas), xc: num(m.compras), perdidas: perd, consumo: cons, hasta, dia,
+      n_perdidas: P.length, n_consumo: Co.length,
+      pct_perd_compras: cc ? perd / cc : null, pct_perd_ventas: vp ? perd / vp : null, pct_cons_compras: cc ? cons / cc : null,
+      cv: ventas && cc != null ? cc / ventas : null, cerrado: ventas != null && !par };
   });
 }
 const fila = () => IND.find(r => r.mes === S.mes);
 const anterior = () => { const i = IND.findIndex(r => r.mes === S.mes); return i > 0 ? IND[i - 1] : null; };
-const xLabel = (m, corta) => { const r = IND.find(x => x.mes === m); const [y, mm] = String(m).split('-'); return (corta ? MESES[+mm - 1] + ' ' + y.slice(2) : label(m)) + (r && !r.cerrado ? '*' : ''); };
+const xLabel = (m, corta) => { const r = IND.find(x => x.mes === m); const [y, mm] = String(m).split('-'); return (corta ? MESES[+mm - 1] + ' ' + y.slice(2) : label(m)) + ((r && !r.cerrado) || PARC(m) ? '*' : ''); };
 
 function agrupar(rows, campo) {
   const acc = new Map(); let tot = 0;
@@ -507,17 +559,20 @@ function tipFor(box) {
 
 function chartMes(id, series, fmt, opts = {}) {
   const el = document.getElementById(id); if (!el.offsetParent) return; el.replaceChildren();
-  const rows = opts.rows || IND, W = el.clientWidth || 400, H = 250, m = { t: 14, r: opts.line ? 60 : 10, b: 28, l: 8 };
+  const rows = opts.rows || IND, W = el.clientWidth || 400, H = 250, m = { t: 14, r: opts.line ? 72 : 10, b: 28, l: 8 };
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
   const refs = [...new Set(series.map(s => s.ref).filter(v => v != null))];
   const maxV = d3.max(rows, r => d3.max(series, s => r[s.k] || 0)) || 1;
-  const minV = opts.zoom ? d3.min(rows, r => d3.min(series, s => r[s.k] ?? Infinity)) : 0;
-  const y = d3.scaleLinear().domain(opts.zoom ? [Math.max(0, minV - (maxV - minV) * 1.5 - 0.02), Math.min(1, maxV + (maxV - minV) * 1.5 + 0.02)] : [0, Math.max(maxV, d3.max(refs) || 0) * 1.12]).nice().range([H - m.b, m.t]);
+  const minV = Math.min(0, d3.min(rows, r => d3.min(series, s => r[s.k] ?? 0)) || 0);
+  const y = d3.scaleLinear().domain([minV * 1.12, Math.max(maxV, d3.max(refs) || 0) * 1.12]).nice().range([H - m.b, m.t]);
   const ticks = y.ticks(4);
   const probe = svg.append('text'); m.l = (d3.max(ticks, t => { probe.text(fmt(t)); return probe.node().getComputedTextLength(); }) || 30) + 12; probe.remove();
   const x0 = d3.scaleBand().domain(rows.map(r => r.mes)).range([m.l, W - m.r]).padding(0.28);
+  // Con muchos meses, se rotula uno de cada tantos (siempre el elegido)
+  const ms = rows.map(r => r.mes), paso = Math.max(1, Math.ceil(44 / x0.step())), ancla = ms.includes(S.mes) ? ms.indexOf(S.mes) : ms.length - 1;
+  const marcas = ms.filter((d, i) => (i - ancla) % paso === 0);
   svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(ticks).tickFormat(fmt).tickSize(-(W - m.l - m.r))).call(g => g.select('.domain').remove()).selectAll('text').attr('x', -8);
-  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x0).tickFormat(d => xLabel(d, x0.step() < 64)).tickSize(0)).call(g => g.select('.domain').remove()).selectAll('text').attr('dy', '1.2em').style('font-weight', d => d === S.mes ? 700 : 400).style('fill', d => d === S.mes ? 'var(--fg)' : null);
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x0).tickValues(marcas).tickFormat(d => xLabel(d, x0.step() * paso < 64)).tickSize(0)).call(g => g.select('.domain').remove()).selectAll('text').attr('dy', '1.2em').style('font-weight', d => d === S.mes ? 700 : 400).style('fill', d => d === S.mes ? 'var(--fg)' : null);
   const tip = tipFor(el);
   if (opts.line) {
     refs.forEach(ref => {
@@ -526,10 +581,10 @@ function chartMes(id, series, fmt, opts = {}) {
     });
     series.forEach((s, i) => {
       const pts = rows.filter(r => r[s.k] != null);
-      svg.append('path').datum(pts).attr('fill', 'none').style('stroke', s.c || C[i]).attr('stroke-width', 2).attr('d', d3.line().x(r => x0(r.mes) + x0.bandwidth() / 2).y(r => y(r[s.k])));
-      svg.append('g').selectAll('circle').data(pts).join('circle').attr('r', r => r.mes === S.mes ? 6 : 4.5).attr('cx', r => x0(r.mes) + x0.bandwidth() / 2).attr('cy', r => y(r[s.k]))
+      if (!s.suelto) svg.append('path').datum(pts).attr('fill', 'none').style('stroke', s.c || C[i]).attr('stroke-width', 2).attr('d', d3.line().x(r => x0(r.mes) + x0.bandwidth() / 2).y(r => y(r[s.k])));
+      svg.append('g').selectAll('circle').data(pts).join('circle').attr('r', r => r.mes === S.mes ? 6 : x0.step() < 24 ? 3 : 4.5).attr('cx', r => x0(r.mes) + x0.bandwidth() / 2).attr('cy', r => y(r[s.k]))
         .style('fill', r => s.ref != null && r[s.k] > s.ref ? 'var(--bad)' : (s.c || C[i])).style('stroke', 'var(--panel)').attr('stroke-width', 2)
-        .on('mousemove', (ev, r) => tip.show(ev, `${s.n} · ${label(r.mes)}: ${fmt(r[s.k])}`)).on('mouseleave', tip.hide);
+        .on('mousemove', (ev, r) => tip.show(ev, `${s.n} · ${label(r.mes)}${r.cerrado === false ? ' (parcial)' : ''}: ${fmt(r[s.k])}`)).on('mouseleave', tip.hide);
       if (series.length === 1) {
         const last = pts[pts.length - 1];
         if (last) svg.append('text').attr('x', x0(last.mes) + x0.bandwidth() / 2 + 10).attr('y', y(last[s.k])).attr('dy', '.35em').style('fill', 'var(--fg)').style('font-weight', 600).text(fmt(last[s.k]));
@@ -580,50 +635,70 @@ function tablaReg(id, rows, cols, q) {
 function delta(k, tipo) {
   const f = fila(), a = anterior();
   if (!f) return '';
-  if (f[k] == null) return 'Todavía sin cargar en el Excel';
-  if (!a || a[k] == null || (tipo !== 'pp' && !a[k])) return 'Sin dato del mes anterior';
-  const v = tipo === 'pp' ? f[k] - a[k] : (f[k] - a[k]) / a[k];
-  const flecha = Math.abs(v) < 5e-4 ? '=' : v > 0 ? '▲' : '▼';
-  const txt = tipo === 'pp' ? pp(Math.abs(v)) : pct(Math.abs(v));
-  return `<span class="chip">${flecha} ${txt}</span><span>vs ${label(a.mes)}${f.cerrado ? '' : ' · mes parcial'}</span>`;
+  if (f[k] == null) return f.cerrado ? 'Sin datos' : 'Se calcula al cerrar el mes: faltan compras por cargar';
+  if (!f.cerrado && k === 'compras') return 'Cargado hasta ahora, sin comparar';
+  let ant = a ? a[k] : null, ref = a ? label(a.mes) : '';
+  if (a && f.dia && (k === 'perdidas' || k === 'consumo')) { ant = d3.sum(D[k].filter(r => r.mes === a.mes && +r.fecha.slice(8, 10) <= f.dia), r => r.costo_total); ref = `1 al ${f.dia} de ${label(a.mes)}`; }
+  if (ant == null || (tipo !== 'pp' && !ant)) return 'Sin dato del mes anterior';
+  const v = tipo === 'pp' ? f[k] - ant : (f[k] - ant) / ant;
+  const flecha = Math.abs(v) < 5e-5 ? '=' : v > 0 ? '▲' : '▼';
+  return `<span class="chip">${flecha} ${tipo === 'pp' ? pp2(Math.abs(v)) : pct(Math.abs(v))}</span><span>vs ${ref}</span>`;
 }
 
 function render() {
-  const f = fila();
-  document.getElementById('encurso').hidden = !(f && !f.cerrado);
-  const pc = f && f.pct_perd_compras, cc = f && f.pct_cons_compras;
-  document.getElementById('lead').innerHTML = f && f.cerrado
-    ? `En <b>${label(f.mes)}</b>, las pérdidas fueron el <b>${pct(pc)}</b> de las compras de insumos (meta ${pct(META('pct_perd_compras'))}) y el consumo interno el <b>${pct(cc)}</b> (meta ${pct(META('pct_cons_compras'))}).`
-    : `En <b>${f ? label(f.mes) : '—'}</b> van ${pesos(f && f.perdidas)} de pérdidas y ${pesos(f && f.consumo)} de consumo interno. Los porcentajes aparecen cuando se cargan ventas y compras del mes.`;
-  document.querySelectorAll('[data-k]').forEach(el => { const k = el.dataset.k, v = f ? f[k] : null; el.textContent = k.startsWith('n_') ? (v ?? '—') : (k === 'ventas' || k === 'compras') ? corto(v) : pesos(v); });
+  const f = fila(), tab = S.tab;
+  const par = PARC(S.mes), enc = document.getElementById('encurso'), noMes = tab === 'eventos' || tab === 'datos';
+  document.getElementById('titulo').textContent = document.getElementById('actual').textContent = TIT[tab];
+  document.title = `Flowing · ${TIT[tab]}`;
+  document.getElementById('ctrl-mes').hidden = noMes;
+  enc.hidden = noMes || !par;
+  enc.textContent = par && par[1] ? `Mes en curso: ventas hasta el ${fecha(par[1])}` : par ? `Mes incompleto: datos desde el ${fecha(par[0])}` : '';
+  document.querySelectorAll('#barra [data-en]').forEach(x => { x.hidden = !x.dataset.en.split(' ').includes(tab); });
+  document.getElementById('barra').hidden = !document.querySelector('#barra [data-en]:not([hidden])');
+  document.querySelectorAll('.menu-lista a').forEach(x => { if (x.hash === '#' + tab) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+  const xa = document.getElementById('x-aviso'), control = tab === 'resumen' || tab === 'perdidas' || tab === 'consumo', hayV = !!(FU() && FU().ventas[S.mes]);
+  const av = !FU() ? 'Faltan los datos de Fudo. Corré "Actualizar desde Fudo.bat".'
+    : control && !f ? `No hay pérdidas ni consumo interno de ${label(S.mes)}: el Excel de control va de ${label(IND[0].mes)} a ${label(IND[IND.length - 1].mes)}.`
+    : !noMes && !control && !hayV ? `No hay ventas de ${label(S.mes)}.` : '';
+  document.querySelectorAll('[data-control]').forEach(x => { x.hidden = !f; });
+  xa.hidden = !av; xa.textContent = av;
+  const leadC = !f ? '' : f.cerrado
+    ? `Las pérdidas fueron el <b>${pct(f.pct_perd_compras)}</b> de las compras (meta ${pct(META('pct_perd_compras'))}) y el consumo interno, el <b>${pct(f.pct_cons_compras)}</b> (meta ${pct(META('pct_cons_compras'))}).`
+    : f.hasta ? `Hasta el ${fecha(f.hasta)} se cargaron <b>${pesos(f.perdidas)}</b> de pérdidas y <b>${pesos(f.consumo)}</b> de consumo interno.` : '';
+  const LEAD = { eventos: 'Lo que Flowing presupuestó para eventos en 2026. Son cotizaciones, no ventas: no se suman a ningún otro número del tablero.',
+    datos: 'De dónde sale cada número, cómo se controla y qué falta para completar el tablero.', perdidas: leadC, consumo: leadC };
+  document.getElementById('lead').innerHTML = LEAD[tab] ?? ((hayV ? leadVentas() : '') + (tab === 'resumen' ? ' ' + leadC : ''));
+  document.querySelectorAll('[data-k]').forEach(el => { const k = el.dataset.k, v = f ? f[k] : null; el.textContent = k.startsWith('n_') ? (v ?? '—') : k === 'compras' ? corto(v) : pesos(v); });
   document.querySelectorAll('[data-var]').forEach(el => { el.innerHTML = delta(el.dataset.var, el.dataset.tipo); });
   document.querySelectorAll('[data-ratio]').forEach(card => {
     const k = card.dataset.ratio, v = f ? f[k] : null, meta = META(k);
     const ok = v != null && v <= meta, bad = v != null && v > meta;
     card.classList.toggle('ok', ok); card.classList.toggle('bad', bad);
-    card.querySelector('.big').innerHTML = pct(v) + (v == null ? '' : `<span class="pill ${ok ? 'ok' : 'bad'}">${ok ? '✓ Dentro de la meta' : '✕ Sobre la meta'}</span>`);
-    card.querySelector('.meta').textContent = `Meta ${pct(meta)}` + (v != null ? ` · ${ok ? 'margen' : 'exceso'} ${pp(Math.abs(meta - v))}` : ' · sin ventas/compras cargadas');
+    card.querySelector('.big').innerHTML = pct2(v) + (v == null ? '' : `<span class="pill ${ok ? 'ok' : 'bad'}">${ok ? '✓ Cumple' : '✕ No cumple'}</span>`);
+    const base = v ? f[k === 'pct_cons_compras' ? 'consumo' : 'perdidas'] / v : 0;
+    card.querySelector('.meta').textContent = `Meta: hasta ${pct(meta)}` + (v == null ? '' : ok ? ` · quedaban ${pesos((meta - v) * base)} de margen` : ` · se pasó por ${pesos((v - meta) * base)}`) + (v != null && !f.cerrado ? ` · provisorio, al ${fecha(f.hasta)}` : '');
     const max = Math.max(meta * 2, v || 0);
     const i = card.querySelector('.bar i'); i.style.width = (v == null ? 0 : v / max * 100) + '%'; i.style.background = bad ? 'var(--bad)' : 'var(--ok)';
     card.querySelector('.bar b').style.left = (meta / max * 100) + '%';
   });
-  chartMes('ch-montos', [{ k: 'perdidas', n: 'Pérdidas' }, { k: 'consumo', n: 'Consumo interno' }, { k: 'flor', n: 'Mercadería Flor' }], corto);
+  chartMes('ch-montos', [{ k: 'perdidas', n: 'Pérdidas' }, { k: 'consumo', n: 'Consumo interno' }], corto);
   chartMes('ch-pct', [{ k: 'pct_perd_compras', n: 'Pérdidas / Compras', ref: META('pct_perd_compras') }, { k: 'pct_cons_compras', n: 'Consumo / Compras', ref: META('pct_cons_compras') }], pct, { line: true });
-  chartMes('ch-flor', [{ k: 'flor', n: 'Mercadería Flor', c: C[2] }], corto);
   const cls = (k, v) => v == null ? '' : v > META(k) ? 'bad' : 'ok';
-  document.getElementById('tb-ind').innerHTML = '<thead><tr><th>Mes</th><th class="n">Ventas</th><th class="n">Compras</th><th class="n">Pérdidas</th><th class="n">Consumo</th><th class="n">Flor</th><th class="n">% Pérd./Compras</th><th class="n">% Pérd./Ventas</th><th class="n">% Cons./Compras</th></tr></thead><tbody>' +
-    IND.map(r => `<tr class="${r.mes === S.mes ? 'sel' : ''}"><td>${label(r.mes)}${r.cerrado ? '' : ' *'}</td><td class="n">${corto(r.ventas)}</td><td class="n">${corto(r.compras)}</td><td class="n">${pesos(r.perdidas)}</td><td class="n">${pesos(r.consumo)}</td><td class="n">${pesos(r.flor)}</td>` +
-      ['pct_perd_compras', 'pct_perd_ventas', 'pct_cons_compras'].map(k => `<td class="n ${cls(k, r[k])}">${pct(r[k])}</td>`).join('') + '</tr>').join('') + '</tbody>';
-  renderComercial();
-  const P = delMes(D.perdidas), Co = delMes(D.consumo), Fl = delMes(D.flor);
+  document.getElementById('tb-ind').innerHTML = '<thead><tr><th>Mes</th><th class="n">Ventas</th><th class="n">Compras</th><th class="n">Pérdidas</th><th class="n">Consumo</th><th class="n">Compras / Ventas</th><th class="n">Pérd. / Compras</th><th class="n">Pérd. / Ventas</th><th class="n">Cons. / Compras</th></tr></thead><tbody>' +
+    IND.map(r => `<tr class="${r.mes === S.mes ? 'sel' : ''}"><td>${label(r.mes)}${r.cerrado ? '' : ' *'}</td><td class="n">${corto(r.ventas)}</td><td class="n">${corto(r.compras)}</td><td class="n">${pesos(r.perdidas)}</td><td class="n">${pesos(r.consumo)}</td><td class="n">${pct(r.cv)}</td>` +
+      ['pct_perd_compras', 'pct_perd_ventas', 'pct_cons_compras'].map(k => `<td class="n ${cls(k, r[k])}">${pct2(r[k])}</td>`).join('') + '</tr>').join('') + '</tbody>';
+  const P = delMes(D.perdidas), Co = delMes(D.consumo);
+  if (tab === 'perdidas') calorReg('tb-pcat', 'Categoría', D.perdidas, 'categoria', 'var(--c0)');
+  if (tab === 'consumo') calorReg('tb-cres', 'Responsable', D.consumo, 'responsable', 'var(--c1)');
+  if (tab === 'eventos') renderEventos();
+  if (tab === 'datos') renderDatos();
   barras('ch-cat', agrupar(P, 'categoria'), C[0]);
   barras('ch-estado', agrupar(P, 'estado'), C[0]);
   barras('ch-resp', agrupar(P, 'responsable'), C[0]);
   barras('ch-cresp', agrupar(Co, 'responsable'), C[1]);
-  tablaTop('tb-topp', P); tablaTop('tb-topc', Co); tablaTop('tb-topf', Fl);
+  tablaTop('tb-topp', P); tablaTop('tb-topc', Co);
   tablaReg('tb-regp', D.perdidas, [['fecha', 'Fecha'], ['categoria', 'Categoría'], ['producto', 'Producto'], ['estado', 'Motivo'], ['cantidad', 'Cant.', 'n'], ['unidad', 'Unidad'], ['costo_unitario', 'Costo unit.', 'n'], ['costo_total', 'Costo total', 'n'], ['responsable', 'Responsable'], ['nota', 'Nota']], 'perdidas');
   tablaReg('tb-regc', D.consumo, [['fecha', 'Fecha'], ['producto', 'Producto'], ['cantidad', 'Cant.', 'n'], ['unidad', 'Unidad'], ['costo_unitario', 'Costo unit.', 'n'], ['costo_total', 'Costo total', 'n'], ['responsable', 'Responsable'], ['comentario', 'Comentario']], 'consumo');
-  tablaReg('tb-regf', D.flor, [['fecha', 'Fecha'], ['producto', 'Producto'], ['cantidad', 'Cant.', 'n'], ['unidad', 'Unidad'], ['costo_unitario', 'Costo unit.', 'n'], ['costo_total', 'Costo total', 'n'], ['responsable', 'Responsable'], ['comentario', 'Comentario']], 'flor');
   renderFudo();
 }
 
@@ -632,39 +707,82 @@ const FU = () => window.__FUDO;
 const entero = v => v == null || isNaN(v) ? '—' : Math.round(v).toLocaleString('es-AR');
 const normTxt = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 const mesAnt = m => { const [y, mm] = m.split('-').map(Number); const d = new Date(y, mm - 2, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
-const mesesF = () => [...new Set([...Object.keys(FU().ventas || {}), ...Object.keys(FU().gastos || {})])].sort();
+const mesesF = () => [...new Set([...Object.keys(FU().ventas || {}), ...Object.keys(FU().egresos || {})])].sort();
 const clave = c => { c = c || '(Sin cliente)'; return S.agr === 'grupo' ? (FU().grupos[c] || c) : c; };
 const pedidosOk = m => ((FU().ventas[m] || {}).pedidos || []).filter(p => p[3] > 0);
 
-function porCliente(m) {
-  const out = new Map();
-  pedidosOk(m).forEach(p => { const k = clave(p[2]); const o = out.get(k) || { nombre: k, ventas: 0, pedidos: 0 }; o.ventas += p[3]; o.pedidos++; out.set(k, o); });
-  return out;
+// "dia": si viene, solo cuenta hasta ese día del mes (para comparar contra un mes en curso)
+const CACHE = new Map();
+const memo = (k, f) => { if (!CACHE.has(k)) CACHE.set(k, f()); return CACHE.get(k); };
+const pedidosHasta = (m, dia) => dia ? pedidosOk(m).filter(p => +p[1].slice(8, 10) <= dia) : pedidosOk(m);
+const diaCorte = m => { const p = PARC(m); return p && p[1] ? +p[1].slice(8, 10) : null; };
+const sumaV = (m, dia) => d3.sum(pedidosHasta(m, dia), p => p[3]);
+// Total de ventas de un mes. Enero a abril de 2024 no están en el libro: se usa el total de "VENTA Mensual Fw"
+const hayT = m => !!(FU().ventas[m] && !PARC(m)) || !!((FU().totales || {})[m] || [])[1];
+const totalV = (m, dia) => FU().ventas[m] && !(PARC(m) && PARC(m)[0]) ? sumaV(m, dia) : ((FU().totales || {})[m] || [])[1] || 0;
+const anioAnt = m => (+m.slice(0, 4) - 1) + m.slice(4);
+function porCliente(m, dia) {
+  return memo(`pc|${m}|${dia || ''}|${S.agr}`, () => {
+    const out = new Map();
+    pedidosHasta(m, dia).forEach(p => { const k = clave(p[2]); const o = out.get(k) || { nombre: k, ventas: 0, pedidos: 0 }; o.ventas += p[3]; o.pedidos++; out.set(k, o); });
+    return out;
+  });
 }
-function resumenF(m) {
-  const v = FU().ventas[m], g = FU().gastos[m];
-  const r = { mes: m, cerrado: true };
-  if (v) {
-    const ps = pedidosOk(m), ventas = d3.sum(ps, p => p[3]);
-    const pc = [...porCliente(m).values()].sort((a, b) => b.ventas - a.ventas);
-    const share = n => ventas ? d3.sum(pc.slice(0, n), x => x.ventas) / ventas : null;
-    Object.assign(r, { ventas, pedidos: ps.length, ticket: ps.length ? ventas / ps.length : null, clientes: pc.length, top1: share(1), top3: share(3), top5: share(5), top10: share(10),
-      personas: v.personas ?? null, descuentos: v.descuentos ?? null, eliminados: v.eliminados || 0 });
-  }
-  if (g) {
-    const no = new Set((FU().no_insumos || []).map(normTxt));
-    r.gastos = d3.sum(Object.values(g));
-    r.compras = d3.sum(Object.entries(g).filter(([p]) => !no.has(normTxt(p))), ([, x]) => x);
-    if (r.ventas) { r.mIns = 1 - r.compras / r.ventas; r.mGas = 1 - r.gastos / r.ventas; }
-  }
-  return r;
+// Primer mes de compra de cada cliente en todo el historial
+const primeraCompra = () => memo('pri|' + S.agr, () => { const o = new Map(); mesesF().forEach(x => porCliente(x).forEach((v, k) => { if (!o.has(k)) o.set(k, x); })); return o; });
+function resumenF(m, dia) {
+  return memo(`rf|${m}|${dia || ''}|${S.agr}`, () => {
+    const v = FU().ventas[m], e = (FU().egresos || {})[m];
+    const r = { mes: m, cerrado: !PARC(m) };
+    if (v) {
+      const ps = pedidosHasta(m, dia), ventas = d3.sum(ps, p => p[3]);
+      const pc = [...porCliente(m, dia).values()].sort((a, b) => b.ventas - a.ventas);
+      const share = n => ventas ? d3.sum(pc.slice(0, n), x => x.ventas) / ventas : null;
+      Object.assign(r, { ventas, pedidos: ps.length, mediano: ps.length ? d3.median(ps, p => p[3]) : null, ticket: ps.length ? ventas / ps.length : null, clientes: pc.length, top1: share(1), top3: share(3), top5: share(5), top10: share(10),
+        personas: v.personas ?? null, descuentos: v.descuentos ?? null, eliminados: v.eliminados || 0 });
+    }
+    if (e && !dia) {
+      r.gastos = d3.sum(Object.values(e.rubros));
+      r.compras = e.rubros['Materia Prima'] || 0;
+      r.local = e.local_nuevo || 0;
+      if (r.ventas && !PARC(m)) { r.gv = r.gastos / r.ventas; r.mIns = 1 - r.compras / r.ventas; r.mGas = 1 - r.gastos / r.ventas; r.cv = r.compras / r.ventas; if (r.local > 5e6) r.gvs = (r.gastos - r.local) / r.ventas; }
+    }
+    return r;
+  });
+}
+// Interanual: mismo mes (y mismos días, si está en curso) del año anterior
+function interanual(m) {
+  const a = anioAnt(m);
+  if (!FU().ventas[m] || (PARC(m) && PARC(m)[0]) || !hayT(a)) return null;
+  return { mes: a, act: sumaV(m), ant: totalV(a, diaCorte(m)) };
+}
+// Acumulado del año y el mismo período del año anterior (solo si ese año está completo)
+function acumulado(m) {
+  const ms = y => d3.range(1, +m.slice(5) + 1).map(i => `${y}-${String(i).padStart(2, '0')}`), y = +m.slice(0, 4), prev = ms(y - 1);
+  const ok = prev.every(hayT);
+  return { act: d3.sum(ms(y), x => totalV(x)), ant: ok ? d3.sum(prev, x => totalV(x, x === anioAnt(m) ? diaCorte(m) : null)) : null };
+}
+// Ventana de meses para gráficos y tablas: 12 meses que incluyen el elegido, o todo
+function rango(ms) {
+  if (S.per === 'todo' || ms.length <= 12) return ms;
+  const i = Math.max(ms.filter(x => x <= S.mes).length - 1, 11);
+  return ms.slice(i - 11, i + 1);
+}
+const labelComp = (m, ma) => diaCorte(m) ? `1 al ${diaCorte(m)} de ${label(ma)}` : label(ma);
+function leadVentas() {
+  const m = S.mes, ma = mesAnt(m), R = resumenF(m), dia = diaCorte(m), I = interanual(m);
+  const v = (a, b) => `<b>${a >= b ? '+' : '−'}${pct(Math.abs(a / b - 1))}</b>`;
+  const t = [];
+  if (FU().ventas[ma] && !PARC(ma)) t.push(`${v(R.ventas, sumaV(ma, dia))} contra ${labelComp(m, ma)}`);
+  if (I) t.push(`${v(I.act, I.ant)} contra ${labelComp(m, I.mes)}`);
+  return `En <b>${label(m)}</b>${dia ? ` (hasta el día ${dia})` : ''} Flowing vendió <b>${corto(R.ventas)}</b> sin IVA en ${R.pedidos === 1 ? '1 pedido' : entero(R.pedidos) + ' pedidos'}${t.length ? ': ' + t.join(' y ') : ''}.`;
 }
 function deltaF(k, tipo, R, Ra) {
   if (!R || R[k] == null) return '';
   if (!Ra || Ra[k] == null || (tipo !== 'pp' && !Ra[k])) return 'Sin dato del mes anterior';
   const v = tipo === 'pp' ? R[k] - Ra[k] : (R[k] - Ra[k]) / Ra[k];
   const flecha = Math.abs(v) < 5e-4 ? '=' : v > 0 ? '▲' : '▼';
-  return `<span class="chip">${flecha} ${tipo === 'pp' ? pp(Math.abs(v)) : pct(Math.abs(v))}</span><span>vs ${label(Ra.mes)}</span>`;
+  return `<span class="chip">${flecha} ${tipo === 'pp' ? pp(Math.abs(v)) : pct(Math.abs(v))}</span><span>vs ${labelComp(R.mes, Ra.mes)}</span>`;
 }
 
 // Barras divergentes: crecimientos a la derecha, caídas a la izquierda
@@ -733,22 +851,21 @@ function pareto(id, lista) {
 function altasBajas(m) {
   const F = FU(), ma = mesAnt(m);
   if (!F.ventas[m] || !F.ventas[ma]) return null;
-  const cur = porCliente(m), prev = porCliente(ma), antes = new Set();
-  mesesF().filter(x => x < ma && F.ventas[x]).forEach(x => porCliente(x).forEach((v, k) => antes.add(k)));
+  const cur = porCliente(m), prev = porCliente(ma), pri = primeraCompra();
   const lista = [...cur.values()].sort((a, b) => b.ventas - a.ventas);
   return {
-    nuevos: lista.filter(o => !prev.has(o.nombre) && !antes.has(o.nombre)),
-    volvieron: lista.filter(o => !prev.has(o.nombre) && antes.has(o.nombre)),
+    nuevos: lista.filter(o => pri.get(o.nombre) === m),
+    volvieron: lista.filter(o => !prev.has(o.nombre) && pri.get(o.nombre) < m),
     dejaron: [...prev.values()].filter(o => !cur.has(o.nombre)).sort((a, b) => b.ventas - a.ventas),
   };
 }
 function altasHTML(m) {
   const A = altasBajas(m), ma = mesAnt(m);
-  if (!A) return '<p class="msg">Hace falta el export del mes anterior para comparar.</p>';
+  if (!A) return '<p class="msg">No hay datos del mes anterior para comparar.</p>';
   const ul = (arr, f) => arr.length ? '<ul>' + arr.slice(0, 10).map(o => `<li><span>${esc(o.nombre)}</span><span>${f(o)}</span></li>`).join('') + (arr.length > 10 ? `<li><span>y ${arr.length - 10} más</span><span></span></li>` : '') + '</ul>' : '<p class="msg">Ninguno</p>';
   return `<div class="altas"><div><h4>Nuevos (${A.nuevos.length})</h4>${ul(A.nuevos, o => corto(o.ventas))}</div>` +
     `<div><h4>Volvieron a comprar (${A.volvieron.length})</h4>${ul(A.volvieron, o => corto(o.ventas))}</div>` +
-    `<div><h4>Dejaron de comprar (${A.dejaron.length})</h4>${ul(A.dejaron, o => label(ma) + ': ' + corto(o.ventas))}</div></div>`;
+    `<div><h4>${PARC(m) ? 'Todavía no compraron' : 'No compraron este mes'} (${A.dejaron.length})</h4>${ul(A.dejaron, o => label(ma) + ': ' + corto(o.ventas))}</div></div>`;
 }
 
 // Línea de tendencia chica para las tarjetas
@@ -765,45 +882,83 @@ function spark(el, pts, color) {
     .style('fill', p => p.mes === S.mes ? color : 'var(--sand-2)').append('title').text(p => `${label(p.mes)}: ${p.t}`);
 }
 
+// Ventas por mes del año, una línea por año
+function anual(id) {
+  const el = document.getElementById(id), F = FU(); if (!el.offsetParent) return; el.replaceChildren();
+  const ms = [...new Set([...mesesF(), ...Object.keys(F.totales || {})])].sort().filter(hayT), anios = [...new Set(ms.map(x => x.slice(0, 4)))].sort().slice(-3);
+  const col = {}; anios.slice().reverse().forEach((y, i) => { col[y] = [C[1], C[0], C[2]][i]; });
+  document.getElementById('lg-anual').innerHTML = anios.map(y => `<span><i class="sw" style="background:${col[y]}"></i>${y}</span>`).join('');
+  const W = el.clientWidth || 600, H = 280, m = { t: 14, r: 48, b: 28, l: 64 };
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+  const x = d3.scalePoint().domain(d3.range(1, 13)).range([m.l, W - m.r]).padding(.3);
+  const y = d3.scaleLinear().domain([0, d3.max(ms, z => totalV(z)) * 1.08]).nice().range([H - m.b, m.t]);
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(corto).tickSize(-(W - m.l - m.r))).call(g => g.select('.domain').remove()).selectAll('text').attr('x', -8);
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat(i => W < 460 ? MESES[i - 1][0].toUpperCase() : MESES[i - 1]).tickSize(0)).call(g => g.select('.domain').remove()).selectAll('text').attr('dy', '1.2em');
+  const tip = tipFor(el);
+  anios.forEach(a => {
+    const pts = ms.filter(z => z.startsWith(a)).map(z => ({ mes: z, i: +z.slice(5), v: totalV(z) })), u = pts[pts.length - 1];
+    svg.append('path').datum(pts).attr('fill', 'none').style('stroke', col[a]).attr('stroke-width', 2).attr('d', d3.line().x(d => x(d.i)).y(d => y(d.v)));
+    svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', d => x(d.i)).attr('cy', d => y(d.v)).attr('r', d => d.mes === S.mes ? 6 : 4).style('fill', col[a]).style('stroke', 'var(--panel)').attr('stroke-width', 2)
+      .on('mousemove', (ev, d) => { const p = interanual(d.mes); tip.show(ev, `${label(d.mes)}: ${corto(d.v)}${p ? ` · ${d.v >= p.ant ? '+' : '−'}${pct(Math.abs(d.v / p.ant - 1))} contra ${label(p.mes)}` : ''}`); }).on('mouseleave', tip.hide);
+    svg.append('text').attr('x', x(u.i) + 10).attr('y', y(u.v)).attr('dy', '.35em').style('fill', 'var(--fg)').style('font-weight', 600).text(a);
+  });
+}
+// Mapa de calor: filas [{nombre, v: {mes: monto}}]
+function calor(id, titulo, filas, ms, color) {
+  const mx = d3.max(filas, f => d3.max(ms, x => f.v[x] || 0)) || 1;
+  const cel = v => { if (!v) return '<td class="hc" style="color:var(--muted)">—</td>'; const a = v < 0 ? 0 : Math.round(8 + 72 * Math.sqrt(v / mx)); return `<td class="hc" style="background:color-mix(in srgb, ${color} ${a}%, #fff)">${corto(v)}</td>`; };
+  const t = document.getElementById(id);
+  t.innerHTML = filas.length ? `<thead><tr><th>${titulo}</th>${ms.map(x => `<th class="n">${xLabel(x)}</th>`).join('')}</tr></thead><tbody>` + filas.map(f => `<tr><td>${esc(f.nombre)}</td>${ms.map(x => cel(f.v[x])).join('')}</tr>`).join('') + '</tbody>' : '';
+  t.parentElement.scrollLeft = t.scrollWidth;   // lo más nuevo a la vista
+}
+// Clientes con 90 días o más sin comprar, a la fecha del mes elegido
+function inactivos(m) {
+  const F = FU(), corte = diaCorte(m) ? new Date(PARC(m)[1] + 'T00:00') : new Date(+m.slice(0, 4), +m.slice(5), 0), o = new Map();
+  mesesF().filter(x => x <= m && F.ventas[x]).forEach(x => pedidosOk(x).forEach(p => { const k = clave(p[2]), c = o.get(k) || { nombre: k, ult: '', ps: [] }; c.ps.push(p); if (p[1] > c.ult) c.ult = p[1]; o.set(k, c); }));
+  return [...o.values()].map(c => {
+    const u = new Date(c.ult.slice(0, 10) + 'T00:00'), d = new Date(u); d.setFullYear(d.getFullYear() - 1);
+    const ps = c.ps.filter(p => new Date(p[1]) > d);
+    return { nombre: c.nombre, ult: c.ult, dias: Math.round((corte - u) / 864e5), ventas: d3.sum(ps, p => p[3]), pedidos: ps.length };
+  }).filter(c => c.dias >= 90).sort((a, b) => b.ventas - a.ventas);
+}
+// Cuántos cumplieron los 90 días sin comprar durante ese mes
+const bajasMes = x => x < '2024-11' ? null : memo(`bm|${x}|${S.agr}`, () => inactivos(x).filter(c => c.dias < 90 + (diaCorte(x) || new Date(+x.slice(0, 4), +x.slice(5), 0).getDate())).length);
+
+const NEG = new Set(['resumen', 'reporte', 'ventas', 'clientes', 'productos', 'gastos']);
 function renderFudo() {
   const F = FU();
-  const secR = document.getElementById('reporte'), secN = document.getElementById('negocio');
-  if (!F) {
-    ['r-aviso', 'n-aviso'].forEach(id => { const a = document.getElementById(id); a.hidden = false; a.textContent = 'Todavía no se cargaron los exports de Fudo. Corré "Actualizar desde Fudo.bat".'; });
-    return;
-  }
-  if (secR.hidden && secN.hidden) return;
+  if (!F || !NEG.has(S.tab)) return;
   const MS = mesesF(), m = S.mes, ma = mesAnt(m);
   const hay = !!F.ventas[m], hayAnt = !!F.ventas[ma];
-  const R = hay ? resumenF(m) : null, Ra = hayAnt ? resumenF(ma) : null;
-  const RS = MS.map(resumenF);
-  const aviso = hay ? '' : `No hay export de ventas de Fudo para ${label(m)}. Meses disponibles: ${MS.filter(x => F.ventas[x]).map(label).join(', ')}. Para sumarlo, guardá el export en "Exportes Fudo" y corré "Actualizar desde Fudo.bat".`;
-  ['r-aviso', 'n-aviso'].forEach(id => { const a = document.getElementById(id); a.hidden = !aviso; a.textContent = aviso; });
-  document.getElementById('n-meses').textContent = Object.keys(F.ventas).length;
-  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.agr === (S.agr || 'cliente'))));
+  const corte = diaCorte(m);   // mes en curso: se compara contra los mismos días
+  const R = hay ? resumenF(m) : null, Ra = hayAnt && !PARC(ma) ? resumenF(ma, corte) : null;
+  const RS = rango(MS).map(x => resumenF(x));
+  const FTE = { fudo: 'export de Fudo', libro: 'libro de administración' };
+  document.querySelectorAll('[data-fuente]').forEach(x => { x.textContent = hay ? `Ventas de ${label(m)}: ${FTE[F.ventas[m].fuente]}. Pesos de cada mes, sin IVA` : ''; });
+  document.querySelectorAll('[data-per]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.per === S.per)));
+  document.querySelectorAll('[data-agr]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.agr === S.agr)));
 
-  if (!secR.hidden) {
+  if (S.tab === 'reporte') {
     document.getElementById('r-ventas').textContent = corto(R && R.ventas);
     document.getElementById('r-pedidos').textContent = entero(R && R.pedidos);
     document.getElementById('r-ticket').textContent = pesos(R && R.ticket);
     document.getElementById('r-clientes').textContent = entero(R && R.clientes);
     document.getElementById('r-top5').textContent = pct(R && R.top5);
     document.querySelectorAll('[data-fv]').forEach(el => { el.innerHTML = deltaF(el.dataset.fv, el.dataset.tipo, R, Ra); });
-    document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.agr === (S.agr || 'cliente'))));
+    document.querySelectorAll('[data-agr]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.agr === S.agr)));
 
     // Ranking
-    const cur = porCliente(m), prev = hayAnt ? porCliente(ma) : new Map();
-    const antes = new Set(); MS.filter(x => x < ma).forEach(x => porCliente(x).forEach((v, k) => antes.add(k)));
-    const hayHist = MS.some(x => x < m && F.ventas[x]);
+    const cur = porCliente(m), prev = hayAnt ? porCliente(ma, corte) : new Map(), prevMes = hayAnt ? porCliente(ma) : new Map(), pri = primeraCompra();
     const tot = R ? R.ventas : 0;
     const lista = [...cur.values()].sort((a, b) => b.ventas - a.ventas);
     const maxSh = lista.length ? lista[0].ventas / tot : 1;
-    document.getElementById('r-rank-sub').textContent = hay ? `${lista.length} clientes · ${entero(R.pedidos)} pedidos · ${corto(tot)}${hayAnt ? ' · comparado con ' + label(ma) : ''}` : '';
+    document.getElementById('r-rank-sub').textContent = hay ? `${lista.length} clientes · ${entero(R.pedidos)} pedidos · ${corto(tot)}${hayAnt ? ' · comparado con ' + labelComp(m, ma) : ''}` : '';
     const estado = (k, o) => {
       const p = prev.get(k);
       if (!hayAnt) return '';
       if (p) return o.ventas >= p.ventas ? '<span class="tag">▲ Creció</span>' : '<span class="tag">▼ Cayó</span>';
-      return antes.has(k) ? '<span class="tag">↺ Volvió</span>' : (hayHist ? '<span class="tag nuevo">★ Nuevo</span>' : '');
+      if (prevMes.has(k)) return '';
+      return pri.get(k) < m ? '<span class="tag">↺ Volvió</span>' : '<span class="tag nuevo">★ Nuevo</span>';
     };
     document.getElementById('tb-rank').innerHTML = '<thead><tr><th>#</th><th>Cliente</th><th class="n">Ventas</th><th class="n">Participación</th><th class="n">Pedidos</th><th class="n">Ticket prom.</th><th class="n">vs mes ant.</th><th>Estado</th></tr></thead><tbody>' +
       (lista.length ? lista.map((o, i) => { const p = prev.get(o.nombre); const v = p && p.ventas ? (o.ventas - p.ventas) / p.ventas : null; return `<tr><td>${i + 1}</td><td>${esc(o.nombre)}</td><td class="n">${pesos(o.ventas)}</td><td class="n"><div class="share"><i style="width:${(o.ventas / tot) / maxSh * 70}px"></i><span>${pct(o.ventas / tot)}</span></div></td><td class="n">${o.pedidos}</td><td class="n">${pesos(o.ventas / o.pedidos)}</td><td class="n">${v == null ? '—' : (v >= 0 ? '▲ ' : '▼ ') + pct(Math.abs(v))}</td><td>${estado(o.nombre, o)}</td></tr>`; }).join('')
@@ -813,14 +968,16 @@ function renderFudo() {
     const difs = [...new Set([...cur.keys(), ...prev.keys()])].map(k => ({ nombre: k, act: (cur.get(k) || {}).ventas || 0, ant: (prev.get(k) || {}).ventas || 0 })).map(d => ({ ...d, dif: d.act - d.ant }));
     const sube = difs.filter(d => d.dif > 0).sort((a, b) => b.dif - a.dif).slice(0, 6), baja = difs.filter(d => d.dif < 0).sort((a, b) => a.dif - b.dif).slice(0, 6);
     divergente('ch-var', hay && hayAnt ? [...sube, ...baja.reverse()] : []);
-    document.getElementById('altas').innerHTML = altasHTML(m);
 
     const RV = RS.filter(r => r.ventas != null);
-    chartMes('ch-fv', [{ k: 'ventas', n: 'Ventas', c: C[1] }], corto, { rows: RV });
     chartMes('ch-fcl', [{ k: 'clientes', n: 'Clientes', c: C[1] }], entero, { rows: RV, tip: entero });
 
     // Evolución por cliente (mapa de calor)
-    const MV = MS.filter(x => F.ventas[x]);
+    const MV = rango(MS.filter(x => F.ventas[x]));
+    const varTxt = v => v == null ? '<td class="n">—</td>' : `<td class="n ${v >= 0 ? 'ok' : 'bad'}">${v >= 0 ? '▲' : '▼'} ${pct(Math.abs(v))}</td>`;
+    document.getElementById('tb-meses').innerHTML = '<thead><tr><th>Mes</th><th class="n">Ventas</th><th class="n">Mes ant.</th><th class="n">Año ant.</th><th class="n">Acum. año</th><th class="n">Pedidos</th><th class="n">Ticket</th><th class="n">Clientes</th><th class="n">3 principales</th><th class="n">Gastos</th><th class="n">Gastos / ventas</th></tr></thead><tbody>' +
+      MV.slice().reverse().map(x => { const r = resumenF(x), a = mesAnt(x), I = interanual(x), va = F.ventas[a] && !PARC(a) ? r.ventas / sumaV(a, diaCorte(x)) - 1 : null;
+        return `<tr class="${x === m ? 'sel' : ''}"><td>${xLabel(x)}</td><td class="n">${corto(r.ventas)}</td>${varTxt(va)}${varTxt(I ? I.act / I.ant - 1 : null)}<td class="n">${corto(acumulado(x).act)}</td><td class="n">${entero(r.pedidos)}</td><td class="n">${pesos(r.ticket)}</td><td class="n">${entero(r.clientes)}</td><td class="n">${pct(r.top3)}</td><td class="n">${corto(r.gastos)}</td><td class="n">${pct(r.gv)}</td></tr>`; }).join('') + '</tbody>';
     const tabla = new Map();
     MV.forEach(x => porCliente(x).forEach((o, k) => { const t = tabla.get(k) || { nombre: k, m: {}, tot: 0 }; t.m[x] = o.ventas; t.tot += o.ventas; tabla.set(k, t); }));
     const q = normTxt(S.q.heat);
@@ -828,86 +985,105 @@ function renderFudo() {
     const nTot = filas.length;
     filas = q ? filas.filter(t => normTxt(t.nombre).includes(q)) : filas.slice(0, 30);
     const mx = d3.max([...tabla.values()], t => d3.max(MV, x => t.m[x] || 0)) || 1;
-    const cel = v => { if (!v) return '<td class="hc" style="color:var(--muted)">—</td>'; const a = Math.round(8 + 72 * Math.sqrt(v / mx)); return `<td class="hc" style="background:color-mix(in srgb, var(--c1) ${a}%, #fff);color:${a > 48 ? '#fff' : 'var(--fg)'}">${corto(v)}</td>`; };
-    document.getElementById('tb-heat').innerHTML = '<thead><tr><th>Cliente</th>' + MV.map(x => `<th class="n">${label(x)}</th>`).join('') + '<th class="n">Total</th></tr></thead><tbody>' +
+    const cel = v => { if (!v) return '<td class="hc" style="color:var(--muted)">—</td>'; const a = Math.round(8 + 72 * Math.sqrt(v / mx)); return `<td class="hc" style="background:color-mix(in srgb, var(--c1) ${a}%, #fff)">${corto(v)}</td>`; };
+    document.getElementById('tb-heat').innerHTML = '<thead><tr><th>Cliente</th>' + MV.map(x => `<th class="n">${xLabel(x)}</th>`).join('') + '<th class="n">Total</th></tr></thead><tbody>' +
       filas.map(t => `<tr><td>${esc(t.nombre)}</td>${MV.map(x => cel(t.m[x])).join('')}<td class="n"><b>${corto(t.tot)}</b></td></tr>`).join('') +
       (!q && nTot > 30 ? `<tr><td colspan="${MV.length + 2}" class="msg">Se muestran los 30 principales de ${nTot}. Usá el buscador para ver el resto.</td></tr>` : '') +
       `<tr><td><b>Total</b></td>${MV.map(x => `<td class="n"><b>${corto(resumenF(x).ventas)}</b></td>`).join('')}<td class="n"><b>${corto(d3.sum(MV, x => resumenF(x).ventas))}</b></td></tr></tbody>`;
   }
 
-  if (!secN.hidden) {
+  if (S.tab !== 'reporte') {
     const RV = RS.filter(r => r.ventas != null);
     const lista = [...porCliente(m).values()].sort((a, b) => b.ventas - a.ventas);
 
     // ---- Tarjetas con estado (mejora / empeora) ----
     const serie = {};   // métrica -> [{mes, v}]
-    const VM = MS.filter(x => F.ventas[x]);
+    const VM = MS.filter(x => F.ventas[x] && x <= m).slice(-12);
     VM.forEach(x => {
-      const r = resumenF(x), ra = F.ventas[mesAnt(x)] ? resumenF(mesAnt(x)) : null, A = altasBajas(x);
-      const acum = d3.sum(VM.filter(z => z.slice(0, 4) === x.slice(0, 4) && z <= x), z => resumenF(z).ventas);
-      const vals = { ventas: r.ventas, var_ventas: ra && ra.ventas ? r.ventas / ra.ventas - 1 : null, acum, ticket: r.ticket, pedidos: r.pedidos,
-        gastos: r.gastos, var_gastos: ra && ra.gastos && r.gastos != null ? r.gastos / ra.gastos - 1 : null, gv: r.gastos != null && r.ventas ? r.gastos / r.ventas : null,
-        clientes: r.clientes, top3: r.top3, nuevos: A ? A.nuevos.length : null, perdidos: A ? A.dejaron.length : null };
+      const r = resumenF(x), A = altasBajas(x), I = interanual(x);
+      const vals = { ventas: r.ventas, interanual: I ? I.act / I.ant - 1 : null, acum: acumulado(x).act, ticket: r.ticket, pedidos: r.pedidos,
+        gastos: r.gastos, gv: r.gv ?? null, mGas: r.mGas ?? null, compras: r.compras, cv: r.cv ?? null, mIns: r.mIns ?? null, ...prodMes(x),
+        clientes: r.clientes, top3: r.top3, nuevos: A ? A.nuevos.length : null, perdidos: bajasMes(x) };
       Object.entries(vals).forEach(([k, v]) => (serie[k] = serie[k] || []).push({ mes: x, v }));
     });
     const val = (k, mes) => ((serie[k] || []).find(p => p.mes === mes) || {}).v ?? null;
-    const FMT = { ventas: corto, var_ventas: v => (v >= 0 ? '+' : '−') + pct(Math.abs(v)), acum: corto, ticket: pesos, pedidos: entero, gastos: corto,
-      var_gastos: v => (v >= 0 ? '+' : '−') + pct(Math.abs(v)), gv: pct, clientes: entero, top3: pct, nuevos: entero, perdidos: entero };
-    const TIPO = { gv: 'pp', top3: 'pp', nuevos: 'n', perdidos: 'n', clientes: 'n', pedidos: '%' };
-    // Meses del año sin datos (para el acumulado)
-    const anio = m.slice(0, 4), faltan = d3.range(1, +m.slice(5) + 1).map(i => `${anio}-${String(i).padStart(2, '0')}`).filter(x => !F.ventas[x]);
-    document.querySelectorAll('#negocio .est').forEach(card => {
-      const k = card.dataset.n, mejor = card.dataset.mejor, v = val(k, m), a = val(k, ma);
+    const sg = v => (v >= 0 ? '+' : '−') + pct(Math.abs(v));
+    const FMT = { ventas: corto, interanual: sg, real: sg, preciop: sg, unidades: entero, traslados: pct, compras: corto, cv: pct, mIns: pct, mGas: pct, acum: corto, ticket: pesos, pedidos: entero, gastos: corto,
+      gv: pct, clientes: entero, top3: pct, nuevos: entero, perdidos: entero };
+    const TIPO = { gv: 'pp', cv: 'pp', mIns: 'pp', mGas: 'pp', traslados: 'pp', top3: 'pp', nuevos: 'n', perdidos: 'n', clientes: 'n', pedidos: '%' };
+    const DEG = new Set(['gastos', 'gv', 'mGas', 'compras', 'cv', 'mIns']);
+    document.querySelectorAll(`#${S.tab} .est`).forEach(card => {
+      const k = card.dataset.n, mejor = card.dataset.mejor, v = val(k, m), a = PARC(ma) ? null : corte && Ra && Ra[k] != null ? Ra[k] : val(k, ma);
       const big = card.querySelector('.big'), dl = card.querySelector('.delta');
       big.textContent = v == null ? '—' : FMT[k](v);
       let est = '', txt = '';
       if (v == null) {
-        txt = !hay ? 'Sin export de Fudo para este mes' : (k === 'gastos' || k === 'gv' || k === 'var_gastos') && !F.gastos[m] ? 'Falta el export de gastos de este mes' : 'Hace falta el mes anterior para comparar';
-      } else if (k === 'var_ventas' || k === 'var_gastos') {
-        const campo = k === 'var_ventas' ? 'ventas' : 'gastos';
-        est = (v > 0) === (mejor === 'sube') ? 'ok' : 'bad';
-        txt = `<span class="chip">${est === 'ok' ? '▲ Mejora' : '▼ Empeora'}</span><span>${label(ma)} ${corto(Ra[campo])} → ${corto(R[campo])}</span>`;
+        txt = !hay ? 'Sin ventas cargadas para este mes' : corte && DEG.has(k) ? 'Se calcula al cerrar el mes: faltan gastos por cargar' : DEG.has(k) && !(F.egresos || {})[m] ? 'Faltan los gastos de este mes en el libro' : k === 'interanual' ? 'Sin datos del mismo mes del año anterior'
+          : k === 'unidades' || k === 'traslados' ? 'Sin ese detalle de productos en este mes' : k === 'real' || k === 'preciop' ? 'Sin precios por producto de los dos años' : 'Sin un período anterior completo para comparar';
+      } else if (k === 'real') {
+        const I = interanual(m); est = v >= 0 ? 'ok' : 'bad';
+        txt = `<span class="chip">${v >= 0 ? '▲ Crece' : '▼ Cae'}</span><span>Ventas ${sg(I.act / I.ant - 1)}, precios ${sg(prodMes(m).preciop)} en un año</span>`;
+      } else if (k === 'preciop') {
+        txt = `<span>Mediana de ${precioProp(m).n} productos contra ${label(anioAnt(m))}</span>`;
+      } else if (k === 'interanual') {
+        const I = interanual(m); est = v >= 0 ? 'ok' : 'bad';
+        txt = `<span class="chip">${est === 'ok' ? '▲ Mejora' : '▼ Empeora'}</span><span>${labelComp(m, I.mes)}: ${corto(I.ant)} → ${corto(I.act)}</span>`;
       } else if (k === 'acum') {
-        txt = `<span>${label(VM.filter(z => z.slice(0, 4) === anio)[0])} a ${label(m)}${faltan.length ? ` · faltan ${faltan.length} meses de ${anio} (no hay exports)` : ''}</span>`;
+        const A = acumulado(m), d = A.ant ? A.act / A.ant - 1 : null, ini = MS.find(x => x.slice(0, 4) === m.slice(0, 4));
+        est = d == null ? '' : d >= 0 ? 'ok' : 'bad';
+        txt = d == null ? `<span>${label(ini)} a ${label(m)}</span>` : `<span class="chip">${d >= 0 ? '▲' : '▼'} ${pct(Math.abs(d))}</span><span>vs mismo período de ${+m.slice(0, 4) - 1} (${corto(A.ant)})</span>`;
+      } else if (corte && (k === 'gastos' || k === 'compras' || k === 'nuevos' || k === 'perdidos')) {
+        txt = `<span>Mes en curso, sin comparar</span>`;
       } else if (a == null) {
-        txt = 'Sin dato del mes anterior para comparar';
+        txt = 'Sin un mes anterior completo para comparar';
       } else {
         const d = TIPO[k] === 'pp' ? v - a : TIPO[k] === 'n' ? v - a : a ? v / a - 1 : null;
-        est = d === 0 ? '' : (d > 0) === (mejor === 'sube') ? 'ok' : 'bad';
+        est = d === 0 || !mejor ? '' : (d > 0) === (mejor === 'sube') ? 'ok' : 'bad';
         const flecha = d === 0 ? '=' : d > 0 ? '▲' : '▼';
         const dtxt = TIPO[k] === 'pp' ? pp(Math.abs(d)) : TIPO[k] === 'n' ? `${d > 0 ? '+' : d < 0 ? '−' : ''}${Math.abs(d)}` : pct(Math.abs(d));
-        txt = `<span class="chip">${TIPO[k] === 'n' ? dtxt : flecha + ' ' + dtxt}</span><span>vs ${label(ma)} (${FMT[k](a)})</span>`;
+        txt = `<span class="chip">${TIPO[k] === 'n' ? dtxt : flecha + ' ' + dtxt}</span><span>vs ${labelComp(m, ma)} (${FMT[k](a)})</span>`;
       }
       card.classList.toggle('ok', est === 'ok'); card.classList.toggle('bad', est === 'bad');
       dl.innerHTML = txt;
       const col = est === 'ok' ? 'var(--ok)' : est === 'bad' ? 'var(--bad)' : 'var(--ink)';
-      spark(card.querySelector('.spark'), (serie[k] || []).filter(p => p.mes <= m).slice(-6).map(p => ({ ...p, t: p.v == null ? '—' : FMT[k](p.v) })), col);
+      spark(card.querySelector('.spark'), (serie[k] || []).filter(p => p.mes <= m).slice(-12).map(p => ({ ...p, t: p.v == null ? '—' : FMT[k](p.v) })), col);
     });
 
     // ---- Gastos: top 5 proveedores y evolución ----
-    const gm = F.gastos[m] || {}, gma = F.gastos[ma] || null, no = new Set((F.no_insumos || []).map(normTxt)), tg = d3.sum(Object.values(gm));
-    const top5 = Object.entries(gm).sort((a, b) => b[1] - a[1]).slice(0, 5);
-    document.getElementById('n-top5p-sub').textContent = top5.length ? `Explican ${pct(d3.sum(top5, x => x[1]) / tg)} de los gastos de ${label(m)} (${corto(tg)})` : '';
+    const EG = F.egresos || {}, eg = EG[m], SI = '(Sin identificar)', tg = eg ? d3.sum(Object.values(eg.rubros)) : 0;
+    const gm = eg ? eg.prov : {}, gma = EG[ma] ? EG[ma].prov : null, MG = rango(MS.filter(x => EG[x]));
+    const top5 = Object.entries(gm).filter(([p]) => p !== SI).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    renderProductos(m, ma);
+    renderPrecios(m);
+    document.getElementById('n-top5p-sub').textContent = top5.length ? `Explican ${pct(d3.sum(top5, x => x[1]) / tg)} de los gastos de ${label(m)} (${corto(tg)}). No incluye sueldos, cargas, impuestos ni comisiones` : '';
     document.getElementById('tb-top5p').innerHTML = '<thead><tr><th>#</th><th>Proveedor</th><th class="n">Monto</th><th class="n">% de gastos</th><th class="n">vs mes ant.</th></tr></thead><tbody>' +
-      (top5.length ? top5.map(([p, v], i) => { const a = gma ? gma[p] : null; const d = a ? v / a - 1 : null;
-        return `<tr><td>${i + 1}</td><td>${esc(p)}${no.has(normTxt(p)) ? ' <span class="tag">no insumo</span>' : ''}</td><td class="n">${pesos(v)}</td><td class="n"><div class="share"><i style="width:${v / top5[0][1] * 60}px;background:var(--c2)"></i><span>${pct(v / tg)}</span></div></td><td class="n ${d == null ? '' : d > 0 ? 'bad' : 'ok'}">${d == null ? (gma ? 'nuevo' : '—') : (d >= 0 ? '▲ ' : '▼ ') + pct(Math.abs(d))}</td></tr>`; }).join('')
-        : `<tr><td colspan="5" class="msg">No hay export de gastos de Fudo para ${label(m)}.</td></tr>`) + '</tbody>';
+      (top5.length ? top5.map(([p, v], i) => { const a = gma ? gma[p] : null; const d = a > 0 && !corte ? v / a - 1 : null;
+        return `<tr><td>${i + 1}</td><td>${esc(p)}</td><td class="n">${pesos(v)}</td><td class="n"><div class="share"><i style="width:${v / top5[0][1] * 60}px;background:var(--c2)"></i><span>${pct(v / tg)}</span></div></td><td class="n ${d == null ? '' : d > 0 ? 'bad' : 'ok'}">${d == null ? (gma && !corte ? 'sin gasto ant.' : '—') : (d >= 0 ? '▲ ' : '▼ ') + pct(Math.abs(d))}</td></tr>`; }).join('') +
+        (gm[SI] ? `<tr><td></td><td class="msg">Sin identificar ("Proveedor Generico" o vacío)</td><td class="n">${pesos(gm[SI])}</td><td class="n">${pct(gm[SI] / tg)}</td><td></td></tr>` : '')
+        : `<tr><td colspan="5" class="msg">No hay gastos cargados para ${label(m)}.</td></tr>`) + '</tbody>';
     const RG = RS.filter(r => r.gastos != null);
-    chartMes('ch-gm', [{ k: 'gastos', n: 'Gastos', c: C[2] }], corto, { rows: RG });
-    RG.forEach(r => { r.gv = r.ventas ? r.gastos / r.ventas : null; });
-    chartMes('ch-gv', [{ k: 'gv', n: 'Gastos / ventas', c: C[2] }], pct, { rows: RG.filter(r => r.gv != null), line: true });
-    const MG = MS.filter(x => F.gastos[x]);
-    const mxg = d3.max(top5, ([p]) => d3.max(MG, x => F.gastos[x][p] || 0)) || 1;
-    const celg = v => { if (!v) return '<td class="hc" style="color:var(--muted)">—</td>'; const a = Math.round(8 + 72 * Math.sqrt(v / mxg)); return `<td class="hc" style="background:color-mix(in srgb, var(--c2) ${a}%, #fff);color:${a > 48 ? '#fff' : 'var(--fg)'}">${corto(v)}</td>`; };
-    document.getElementById('tb-provm').innerHTML = top5.length ? '<thead><tr><th>Proveedor</th>' + MG.map(x => `<th class="n">${label(x)}</th>`).join('') + '</tr></thead><tbody>' +
-      top5.map(([p]) => `<tr><td>${esc(p)}</td>${MG.map(x => celg(F.gastos[x][p])).join('')}</tr>`).join('') + '</tbody>' : '';
+    chartMes('ch-gv', [{ k: 'gv', n: 'Todos los gastos', c: C[2] }, { k: 'gvs', n: 'Sin la obra del local', c: C[1], suelto: true }], pct, { rows: RG.filter(r => r.gv != null), line: true });
+    chartMes('ch-cv', [{ k: 'cv', n: 'Compras / Ventas', c: C[0] }], pct, { rows: RG.filter(r => r.cv != null), line: true });
+    const obra = RG.filter(r => r.local > 5e6);
+    document.getElementById('n-gv-sub').textContent = 'Solo meses completos.' + (obra.length ? ` Obra del local nuevo: ${obra.map(r => `${label(r.mes)}, ${corto(r.local)} (sin la obra, ${pct((r.gastos - r.local) / r.ventas)})`).join('; ')}` : '');
+    calor('tb-provm', 'Proveedor', top5.map(([p]) => ({ nombre: p, v: Object.fromEntries(MG.map(x => [x, EG[x].prov[p]])) })), MG, 'var(--c2)');
+    barras('ch-rub', eg ? Object.entries(eg.rubros).filter(d => d[1] > 0).map(([nombre, monto]) => ({ nombre, monto, pct: monto / tg })).sort((a, b) => b.monto - a.monto) : [], 'var(--c2)',
+      { tip: d => `${d.nombre}: ${pesos(d.monto)} · ${pct(d.pct)} de los gastos`, vacio: `No hay gastos cargados para ${label(m)}.` });
+    const rubros = [...new Set(MG.flatMap(x => Object.keys(EG[x].rubros)))].map(n => ({ nombre: n, v: Object.fromEntries(MG.map(x => [x, EG[x].rubros[n]])), t: d3.sum(MG, x => EG[x].rubros[n] || 0) })).sort((a, b) => b.t - a.t).slice(0, 10);
+    calor('tb-rubm', 'Rubro', rubros, MG, 'var(--c2)');
+    anual('ch-anual');
+    const IN = hay ? inactivos(m) : [];
+    document.getElementById('n-inact-sub').textContent = hay ? `${IN.length} clientes con 90 días o más sin comprar al cierre de los datos de ${label(m)}. Se muestran los 12 que más compraron en su último año activo (columnas Pedidos y Compró)` : '';
+    document.getElementById('tb-inact').innerHTML = '<thead><tr><th>Cliente</th><th>Última compra</th><th class="n">Días</th><th class="n">Pedidos</th><th class="n">Compró</th></tr></thead><tbody>' +
+      (IN.length ? IN.slice(0, 12).map(c => `<tr><td>${esc(c.nombre)}</td><td>${fecha(c.ult)}</td><td class="n">${c.dias}</td><td class="n">${c.pedidos}</td><td class="n">${corto(c.ventas)}</td></tr>`).join('') : '<tr><td colspan="5" class="msg">Ninguno.</td></tr>') + '</tbody>';
+    chartMes('ch-nuevos', [{ k: 'nuevos', n: 'Clientes nuevos', c: C[1] }], entero, { rows: RS.filter(r => r.ventas != null && r.mes >= '2024-11').map(r => ({ mes: r.mes, cerrado: r.cerrado, nuevos: (altasBajas(r.mes) || { nuevos: [] }).nuevos.length })), tip: entero });
 
     // ---- A quién le vende: ranking compacto y altas/bajas ----
-    const prevC = hayAnt ? porCliente(ma) : new Map(), tot = R ? R.ventas : 0;
-    document.getElementById('n-rank-sub').textContent = hay ? `${lista.length} clientes · ${corto(tot)} · los 3 primeros: ${pct(R.top3)}. Ranking completo en "Reporte mensual".` : '';
+    const prevC = hayAnt ? porCliente(ma, corte) : new Map(), priC = primeraCompra(), tot = R ? R.ventas : 0;
+    document.getElementById('n-rank-sub').textContent = hay ? `${lista.length} clientes · ${corto(tot)} · los 3 primeros: ${pct(R.top3)}. Ranking completo en "Reporte mensual"` : '';
     document.getElementById('tb-nrank').innerHTML = '<thead><tr><th>#</th><th>Cliente</th><th class="n">Ventas</th><th class="n">Participación</th><th class="n">vs mes ant.</th></tr></thead><tbody>' +
       (lista.length ? lista.slice(0, 10).map((o, i) => { const p = prevC.get(o.nombre); const d = p && p.ventas ? o.ventas / p.ventas - 1 : null;
-        return `<tr${i < 3 ? ' class="sel"' : ''}><td>${i + 1}</td><td>${esc(o.nombre)}</td><td class="n">${corto(o.ventas)}</td><td class="n"><div class="share"><i style="width:${o.ventas / lista[0].ventas * 60}px"></i><span>${pct(o.ventas / tot)}</span></div></td><td class="n ${d == null ? '' : d >= 0 ? 'ok' : 'bad'}">${d == null ? (hayAnt ? 'nuevo' : '—') : (d >= 0 ? '▲ ' : '▼ ') + pct(Math.abs(d))}</td></tr>`; }).join('') +
+        return `<tr${i < 3 ? ' class="sel"' : ''}><td>${i + 1}</td><td>${esc(o.nombre)}</td><td class="n">${corto(o.ventas)}</td><td class="n"><div class="share"><i style="width:${o.ventas / lista[0].ventas * 60}px"></i><span>${pct(o.ventas / tot)}</span></div></td><td class="n ${d == null ? '' : d >= 0 ? 'ok' : 'bad'}">${d == null ? (hayAnt && priC.get(o.nombre) === m ? 'nuevo' : '—') : (d >= 0 ? '▲ ' : '▼ ') + pct(Math.abs(d))}</td></tr>`; }).join('') +
         (lista.length > 10 ? `<tr><td></td><td>Resto (${lista.length - 10} clientes)</td><td class="n">${corto(d3.sum(lista.slice(10), o => o.ventas))}</td><td class="n">${pct(d3.sum(lista.slice(10), o => o.ventas) / tot)}</td><td></td></tr>` : '')
         : '<tr><td colspan="5" class="msg">Sin ventas de Fudo para este mes.</td></tr>') + '</tbody>';
     document.getElementById('n-altas').innerHTML = altasHTML(m);
@@ -924,11 +1100,11 @@ function renderFudo() {
       const tt = d3.sum([...acc.values()]);
       barras('ch-tipos', [...acc].map(([nombre, monto]) => ({ nombre, monto, pct: monto / tt })).sort((a, b) => b.monto - a.monto), 'var(--c1)');
     } else {
-      document.getElementById('n-tipos').innerHTML = '<p class="msg">Fudo no dice si cada cliente es operador, FBO, broker o dueño del avión. Completá la columna "Tipo" en <b>Clientes - grupos y tipos.csv</b> (carpeta Automatizacion Fudo), corré "Actualizar desde Fudo.bat" y este gráfico aparece solo. En ese archivo también podés corregir los grupos por operador.</p>';
+      document.getElementById('n-tipos').innerHTML = '<p class="msg">Fudo no dice si cada cliente es operador, FBO, broker o dueño del avión. Completá la columna "Tipo" en <b>Clientes - grupos y tipos.csv</b> (carpeta Dashboard Flowing), corré "Actualizar desde Fudo.bat" y este gráfico aparece solo. En ese archivo también podés corregir los grupos por operador.</p>';
     }
 
     chartMes('ch-ped', [{ k: 'pedidos', n: 'Pedidos', c: C[1] }], entero, { rows: RV, tip: entero });
-    chartMes('ch-ticket', [{ k: 'ticket', n: 'Ticket promedio', c: C[1] }], corto, { rows: RV, line: true });
+    chartMes('ch-ticket', [{ k: 'ticket', n: 'Promedio', c: C[1] }, { k: 'mediano', n: 'Mediano', c: C[0] }], corto, { rows: RV, line: true });
 
     const ps = hay ? pedidosOk(m) : [];
     const rangos = [[0, 1e5, 'Hasta $100 mil'], [1e5, 2.5e5, '$100 a 250 mil'], [2.5e5, 5e5, '$250 a 500 mil'], [5e5, 1e6, '$500 mil a 1 M'], [1e6, 2e6, '$1 a 2 M'], [2e6, Infinity, 'Más de $2 M']];
@@ -942,63 +1118,120 @@ function renderFudo() {
     ps.forEach(p => { const d = new Date(p[1]); const wd = (d.getDay() + 6) % 7; dia[wd].v++; dia[wd].$ += p[3]; hora[d.getHours()].v++; hora[d.getHours()].$ += p[3]; });
     const DIAL = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
     columnas('ch-dia', dia, 'var(--c1)', { tip: d => `${DIAL[d.k]}: ${d.v} pedidos · ${corto(d.$)}` });
-    columnas('ch-hora', hora, 'var(--c1)', { cada: 3, tip: d => `${d.k}:00 a ${d.k}:59 h: ${d.v} pedidos · ${corto(d.$)}` });
+    if (hay && F.ventas[m].fuente !== 'fudo') document.getElementById('ch-hora').innerHTML = '<p class="msg">El libro de administración no trae la hora. Hace falta el export de ventas de Fudo de este mes.</p>';
+    else columnas('ch-hora', hora, 'var(--c1)', { cada: 3, tip: d => `${d.k}:00 a ${d.k}:59 h: ${d.v} pedidos · ${corto(d.$)}` });
 
     document.getElementById('tb-pax').innerHTML = '<thead><tr><th>Mes</th><th class="n">Personas</th><th class="n">Pedidos</th><th class="n">Personas por pedido</th><th class="n">Venta por persona</th></tr></thead><tbody>' +
-      RV.map(r => `<tr class="${r.mes === m ? 'sel' : ''}"><td>${label(r.mes)}</td><td class="n">${entero(r.personas)}</td><td class="n">${entero(r.pedidos)}</td><td class="n">${r.personas ? (r.personas / r.pedidos).toLocaleString('es-AR', { maximumFractionDigits: 1 }) : '—'}</td><td class="n">${r.personas ? pesos(r.ventas / r.personas) : '—'}</td></tr>`).join('') + '</tbody>';
+      RV.filter(r => r.personas != null).map(r => `<tr class="${r.mes === m ? 'sel' : ''}"><td>${label(r.mes)}</td><td class="n">${entero(r.personas)}</td><td class="n">${entero(r.pedidos)}</td><td class="n">${r.personas ? (r.personas / r.pedidos).toLocaleString('es-AR', { maximumFractionDigits: 1 }) : '—'}</td><td class="n">${r.personas ? pesos(r.ventas / r.personas) : '—'}</td></tr>`).join('') + '</tbody>';
 
-    const cats = hay ? Object.entries(F.ventas[m].categorias || {}) : [];
-    const tc = d3.sum(cats, c => c[1]);
-    barras('ch-mix', cats.map(([nombre, monto]) => ({ nombre, monto, pct: monto / tc })).sort((a, b) => b.monto - a.monto), 'var(--c1)',
-      { max: 16, tip: d => `${d.nombre}: ${pesos(d.monto)} · ${pct(d.pct)}`, vacio: 'Sin datos de productos para este mes.' });
+    barras('ch-prov', Object.entries(gm).filter(d => d[1] > 0).map(([p, monto]) => ({ nombre: p, monto, pct: monto / tg, tenue: p === SI })).sort((a, b) => b.monto - a.monto), 'var(--c0)',
+      { tip: d => `${d.nombre}: ${pesos(d.monto)} · ${pct(d.pct)} de los gastos`, vacio: `No hay gastos cargados para ${label(m)}.` });
 
-    barras('ch-prov', Object.entries(gm).map(([p, monto]) => ({ nombre: p + (no.has(normTxt(p)) ? ' (no insumo)' : ''), monto, pct: monto / tg, tenue: no.has(normTxt(p)) })).sort((a, b) => b.monto - a.monto), 'var(--c0)',
-      { tip: d => `${d.nombre}: ${pesos(d.monto)} · ${pct(d.pct)} de los gastos`, vacio: `No hay export de gastos de Fudo para ${label(m)}.` });
-
-    chartMes('ch-vcg', [{ k: 'ventas', n: 'Ventas', c: C[1] }, { k: 'compras', n: 'Compras de insumos', c: C[0] }, { k: 'gastos', n: 'Total gastos', c: C[2] }], corto, { rows: RS });
-    chartMes('ch-marg', [{ k: 'mIns', n: 'Margen sobre insumos', c: C[0] }, { k: 'mGas', n: 'Margen sobre gastos cargados', c: C[2] }], pct, { rows: RS.filter(r => r.mIns != null), line: true, zoom: true });
+    chartMes('ch-vcg', [{ k: 'ventas', n: 'Ventas', c: C[1] }, { k: 'compras', n: 'Insumos', c: C[0] }, { k: 'gastos', n: 'Total de gastos', c: C[2] }], corto, { rows: RS });
 
     document.getElementById('tb-desc').innerHTML = '<thead><tr><th>Mes</th><th class="n">Descuentos</th><th class="n">% de ventas</th><th class="n">Pedidos eliminados</th></tr></thead><tbody>' +
-      RV.map(r => `<tr class="${r.mes === m ? 'sel' : ''}"><td>${label(r.mes)}</td><td class="n">${pesos(r.descuentos)}</td><td class="n">${r.descuentos != null ? pct(r.descuentos / r.ventas) : '—'}</td><td class="n">${r.eliminados}</td></tr>`).join('') + '</tbody>';
+      RV.filter(r => r.descuentos != null).map(r => `<tr class="${r.mes === m ? 'sel' : ''}"><td>${label(r.mes)}</td><td class="n">${pesos(r.descuentos)}</td><td class="n">${r.descuentos != null ? pct(r.descuentos / r.ventas) : '—'}</td><td class="n">${r.eliminados}</td></tr>`).join('') + '</tbody>';
 
-    const dif = (a, b) => a == null || b == null ? '<td class="n">—</td>' : `<td class="n">${a - b >= 0 ? '+' : '−'}${corto(Math.abs(a - b))}</td>`;
-    document.getElementById('tb-conc').innerHTML = '<thead><tr><th>Mes</th><th class="n">Ventas Fudo</th><th class="n">Ventas Excel</th><th class="n">Dif.</th><th class="n">Compras Fudo</th><th class="n">Compras Excel</th><th class="n">Dif.</th></tr></thead><tbody>' +
-      RS.map(r => { const e = IND.find(x => x.mes === r.mes) || {}; return `<tr class="${r.mes === m ? 'sel' : ''}"><td>${label(r.mes)}</td><td class="n">${corto(r.ventas)}</td><td class="n">${corto(e.ventas)}</td>${dif(r.ventas, e.ventas)}<td class="n">${corto(r.compras)}</td><td class="n">${corto(e.compras)}</td>${dif(r.compras, e.compras)}</tr>`; }).join('') + '</tbody>';
   }
 }
 
-function precios() {
-  const acc = new Map();
-  [...D.perdidas, ...D.consumo, ...D.flor].forEach(r => {
-    const cu = +r.costo_unitario; if (!cu) return;
-    const k = String(r.producto).trim().toLowerCase() + '|' + String(r.unidad).trim().toLowerCase();
-    const o = acc.get(k) || { producto: String(r.producto).trim(), unidad: String(r.unidad).trim(), m: new Map() };
-    const a = o.m.get(r.mes) || []; a.push(cu); o.m.set(r.mes, a); acc.set(k, o);
+// ---- Productos (Fudo o "VENTA Mensual Fw", una sola fuente por mes) ----
+const PR = m => (FU().productos || {})[m] || null;
+const prodMap = m => memo('pm|' + m, () => new Map((PR(m) ? PR(m).lista : []).map(x => [normTxt(x[0]), x])));
+const conImporte = m => !!PR(m) && PR(m).real !== null;
+// Aumento de precios propio en un año: mediana del cambio de precio de los productos vendidos en los dos meses
+function precioProp(m) {
+  return memo('pp|' + m, () => {
+    const a = anioAnt(m); if (!conImporte(m) || !conImporte(a)) return null;
+    const A = prodMap(a), rs = [];
+    prodMap(m).forEach((x, k) => { const y = A.get(k); if (!y || x[2] < 3 || y[2] < 3) return; const p1 = x[3] / x[2], p0 = y[3] / y[2]; if (p1 > 100 && p0 > 100) rs.push(p1 / p0); });
+    return rs.length >= 20 ? { v: d3.median(rs) - 1, n: rs.length } : null;
   });
-  const out = [];
-  acc.forEach(o => {
-    const ms = [...o.m.keys()].sort(); if (ms.length < 2) return;
-    const avg = m => d3.mean(o.m.get(m)); const a = avg(ms[0]), b = avg(ms[ms.length - 1]);
-    out.push({ ...o, desde: ms[0], hasta: ms[ms.length - 1], a, b, v: (b - a) / a, meses: ms.length });
-  });
-  return out.sort((x, y) => Math.abs(y.v) - Math.abs(x.v));
 }
-function renderComercial() {
-  const f = fila();
-  document.getElementById('c-ventas').textContent = corto(f && f.ventas);
-  document.getElementById('c-compras').textContent = corto(f && f.compras);
-  document.getElementById('c-cv').textContent = pct(f && f.cv);
-  document.getElementById('c-margen').textContent = pct(f && f.margen);
-  chartMes('ch-vc', [{ k: 'ventas', n: 'Ventas', c: C[1] }, { k: 'compras', n: 'Compras de insumos', c: C[0] }], corto);
-  chartMes('ch-cv', [{ k: 'cv', n: 'Compras / Ventas', c: C[0] }], pct, { line: true });
-  const rows = IND.map((r, i) => { const p = IND[i - 1]; const v = (k) => p && p[k] && r[k] != null ? (r[k] - p[k]) / p[k] : null; return { r, vv: v('ventas'), vc: v('compras') }; });
-  const cell = v => v == null ? '<td class="n">—</td>' : `<td class="n">${v >= 0 ? '▲' : '▼'} ${pct(Math.abs(v))}</td>`;
-  document.getElementById('tb-var').innerHTML = '<thead><tr><th>Mes</th><th class="n">Ventas</th><th class="n">Var. ventas</th><th class="n">Var. compras</th><th class="n">Compras / Ventas</th></tr></thead><tbody>' +
-    rows.map(x => `<tr class="${x.r.mes === S.mes ? 'sel' : ''}"><td>${label(x.r.mes)}</td><td class="n">${corto(x.r.ventas)}</td>${cell(x.vv)}${cell(x.vc)}<td class="n">${pct(x.r.cv)}</td></tr>`).join('') + '</tbody>';
-  const q = (S.q.precios || '').toLowerCase();
-  const pr = precios().filter(o => !q || o.producto.toLowerCase().includes(q)).slice(0, q ? 200 : 40);
-  document.getElementById('tb-precios').innerHTML = '<thead><tr><th>Insumo</th><th>Unidad</th><th>Desde</th><th class="n">Costo</th><th>Hasta</th><th class="n">Costo</th><th class="n">Variación</th></tr></thead><tbody>' +
-    pr.map(o => `<tr><td>${esc(o.producto)}${Math.abs(o.v) > 0.5 ? '<span class="flag">revisar</span>' : ''}</td><td>${esc(o.unidad)}</td><td>${label(o.desde)}</td><td class="n">${pesos(o.a)}</td><td>${label(o.hasta)}</td><td class="n">${pesos(o.b)}</td><td class="n">${o.v >= 0 ? '▲' : '▼'} ${pct(Math.abs(o.v))}</td></tr>`).join('') + '</tbody>';
+function prodMes(m) {
+  return memo('pms|' + m, () => {
+    const p = PR(m), pr = p ? precioProp(m) : null, I = pr ? interanual(m) : null;
+    if (!p) return { unidades: null, traslados: null, preciop: null, real: null };
+    const t = d3.sum(p.lista, x => x[3]);
+    return { unidades: d3.sum(p.lista, x => x[2]), traslados: t ? d3.sum(p.lista.filter(x => /^traslado/i.test(x[0])), x => x[3]) / t : null,
+      preciop: pr ? pr.v : null, real: pr && I ? I.act / I.ant / (1 + pr.v) - 1 : null };
+  });
+}
+function renderProductos(m, ma) {
+  if (S.tab !== 'productos') return;
+  const p = PR(m), vacio = `No hay detalle de productos de ${label(m)}.`, Pm = Object.keys(FU().productos || {}).sort();
+  const FT = p ? (p.fuente === 'fudo' ? 'exporte de ventas de Fudo' : '"VENTA Mensual Fw"') : '';
+  const A = prodMap(ma), hayA = !!PR(ma), imp = conImporte(m), L = p ? p.lista : [], tot = d3.sum(L, x => x[3]);
+  document.getElementById('p-top-sub').textContent = p ? `${L.length} productos. Fuente: ${FT}` + (p.real === false ? '. Importes a precio de lista' : p.real === null ? '. Solo unidades: la planilla no trae importes de ese mes' : '') : vacio;
+  const q = normTxt(S.q.prod), F = q ? L.filter(x => normTxt(x[0] + ' ' + x[1]).includes(q)) : L.slice(0, 25), mx = L.length ? L[0][3] || 1 : 1;
+  const cam = (a, b) => a > 0 && b > 0 ? `<td class="n">${a >= b ? '▲' : '▼'} ${pct(Math.abs(a / b - 1))}</td>` : `<td class="n">${hayA && !b ? 'sin venta ant.' : '—'}</td>`;
+  document.getElementById('tb-prod').innerHTML = '<thead><tr><th>#</th><th>Producto</th><th>Categoría</th><th class="n">Unidades</th><th class="n">vs mes ant.</th><th class="n">Ventas</th><th class="n">Participación</th><th class="n">Precio prom.</th></tr></thead><tbody>' +
+    (F.length ? F.map(x => { const a = A.get(normTxt(x[0])); return `<tr><td>${L.indexOf(x) + 1}</td><td>${esc(x[0])}</td><td>${esc(frase(x[1])) || '—'}</td><td class="n">${nf(Math.round(x[2] * 10) / 10)}</td>${cam(x[2], a ? a[2] : 0)}<td class="n">${imp ? pesos(x[3]) : '—'}</td><td class="n">${imp ? `<div class="share"><i style="width:${x[3] / mx * 60}px"></i><span>${pct(x[3] / tot)}</span></div>` : '—'}</td><td class="n">${imp ? pesos(x[3] / x[2]) : '—'}</td></tr>`; }).join('') +
+      (!q && L.length > 25 ? `<tr><td></td><td colspan="7" class="msg">Se muestran 25 de ${L.length}. Usá el buscador para ver el resto.</td></tr>` : '') : `<tr><td colspan="8" class="msg">${p ? 'Ningún producto coincide.' : vacio}</td></tr>`) + '</tbody>';
+  const sub = document.getElementById('p-var-sub');
+  if (imp && conImporte(ma)) {
+    const B = prodMap(m), difs = [...new Set([...A.keys(), ...B.keys()])].map(k => { const x = B.get(k), y = A.get(k); return { nombre: (x || y)[0], act: x ? x[3] : 0, ant: y ? y[3] : 0 }; }).map(d => ({ ...d, dif: d.act - d.ant })).sort((a, b) => b.dif - a.dif);
+    sub.textContent = `Diferencia de ventas contra ${label(ma)}, en pesos`;
+    divergente('ch-pvar', [...difs.filter(d => d.dif > 0).slice(0, 7), ...difs.filter(d => d.dif < 0).slice(-5)]);
+  } else { sub.textContent = ''; document.getElementById('ch-pvar').innerHTML = '<p class="msg">Faltan importes por producto de este mes o del anterior.</p>'; }
+  const cat = d3.rollups(L, v => d3.sum(v, x => x[3]), x => frase(x[1]) || 'Sin categoría en Fudo').map(([nombre, monto]) => ({ nombre, monto, pct: monto / tot })).sort((a, b) => b.monto - a.monto);
+  barras('ch-mix', imp ? cat : [], 'var(--c1)', { max: 14, tip: d => `${d.nombre}: ${pesos(d.monto)} · ${pct(d.pct)}`, vacio: p ? 'La planilla no trae importes de ese mes.' : vacio });
+  chartMes('ch-uni', [{ k: 'unidades', n: 'Unidades', c: C[1] }], entero, { rows: rango(Pm).map(x => ({ mes: x, cerrado: true, unidades: prodMes(x).unidades })), tip: entero });
+  const pq = rango(Pm.filter(x => prodMes(x).real != null)).map(x => ({ mes: x, v: interanual(x).act / interanual(x).ant - 1, p: prodMes(x).preciop }));
+  chartMes('ch-pq', [{ k: 'v', n: 'Ventas', c: C[1] }, { k: 'p', n: 'Precios', c: C[0] }], pct, { rows: pq, line: true });
+  const mi = rango(Pm.filter(conImporte));
+  document.getElementById('p-heat-sub').textContent = `Ventas de los 15 principales de ${label(m)}. Antes de octubre de 2025, a precio de lista`;
+  calor('tb-pheat', 'Producto', imp ? L.slice(0, 15).map(x => ({ nombre: x[0], v: Object.fromEntries(mi.map(z => [z, (prodMap(z).get(normTxt(x[0])) || [])[3]])) })) : [], mi, 'var(--c1)');
+}
+
+// ---- Precio pagado por cada insumo (detalle de los gastos de Fudo) ----
+function renderPrecios(m) {
+  if (S.tab !== 'gastos') return;
+  const X = FU().precios || {}, ms = Object.keys(X).sort(), sub = document.getElementById('g-pre-sub'), t = document.getElementById('tb-precios');
+  if (!X[m]) { t.innerHTML = ''; sub.textContent = ms.length ? `No hay detalle de compras de ${label(m)}. Los exportes de gastos de Fudo van de ${label(ms[0])} a ${label(ms[ms.length - 1])}.` : 'Faltan los exportes de gastos de Fudo.'; return; }
+  const key = x => normTxt(x[0]) + '|' + x[1], ants = ms.filter(x => x < m).reverse().map(z => [z, new Map(X[z].map(x => [key(x), x[2]]))]);
+  const L = X[m].map(x => { const a = ants.find(z => z[1].has(key(x))), p0 = a ? a[1].get(key(x)) : null, v = p0 ? x[2] / p0 - 1 : null; return { n: x[0], u: x[1], p: x[2], g: x[3], p0, ma: a ? a[0] : null, v, imp: v == null ? 0 : x[3] - x[3] / x[2] * p0, raro: v != null && Math.abs(v) > .5 }; });
+  const ok = L.filter(x => x.v != null && !x.raro), q = normTxt(S.q.precios), neto = d3.sum(ok, x => x.imp);
+  const R = (q ? L.filter(x => normTxt(x.n).includes(q)) : ok.length ? L.filter(x => x.v != null) : L).sort((a, b) => a.raro - b.raro || b.imp - a.imp || b.g - a.g), ver = q ? R : R.slice(0, 30);
+  sub.textContent = ok.length ? `Precio promedio pagado en ${label(m)} contra la compra anterior. Por cambios de precio se pagaron ${pesos(Math.abs(neto))} ${neto >= 0 ? 'de más' : 'de menos'} en ${ok.length} insumos. "Revisar": cambios de más de 50%, que pueden ser errores de carga y no se suman`
+    : `Precio promedio pagado en ${label(m)}, el primer mes con detalle: todavía sin comparación`;
+  t.innerHTML = '<thead><tr><th>Insumo</th><th>Unidad</th><th class="n">Pagado en el mes</th><th class="n">Precio anterior</th><th class="n">Precio</th><th class="n">Variación</th><th class="n">Efecto en pesos</th></tr></thead><tbody>' +
+    (ver.length ? ver.map(x => `<tr><td>${esc(x.n)}${x.raro ? '<span class="flag">revisar</span>' : ''}</td><td>${esc(x.u)}</td><td class="n">${pesos(x.g)}</td><td class="n">${x.p0 ? `${pesos(x.p0)} <span class="msg">(${MESES[+x.ma.slice(5) - 1]})</span>` : '—'}</td><td class="n">${pesos(x.p)}</td><td class="n ${x.v == null || x.raro || Math.abs(x.v) < .0005 ? '' : x.v > 0 ? 'bad' : 'ok'}">${x.v == null ? '—' : (Math.abs(x.v) < .0005 ? '= ' : x.v > 0 ? '▲ ' : '▼ ') + pct(Math.abs(x.v))}</td><td class="n">${x.v == null || x.raro ? '—' : (x.imp >= 0 ? '+' : '−') + pesos(Math.abs(x.imp))}</td></tr>`).join('') +
+      (!q && R.length > 30 ? `<tr><td colspan="7" class="msg">Se muestran los 30 que más encarecieron la compra, de ${R.length}. Usá el buscador para ver el resto.</td></tr>` : '') : '<tr><td colspan="7" class="msg">Ningún insumo coincide.</td></tr>') + '</tbody>';
+}
+
+// ---- Pérdidas y consumo por mes ----
+function calorReg(id, titulo, rows, campo, color) {
+  const g = d3.rollups(rows, v => Object.fromEntries(d3.rollups(v, z => d3.sum(z, r => r.costo_total), r => r.mes)), r => r[campo] || 'Sin dato');
+  calor(id, titulo, g.map(([nombre, v]) => ({ nombre, v, t: d3.sum(Object.values(v)) })).sort((a, b) => b.t - a.t), IND.map(r => r.mes), color);
+}
+
+// ---- Cotizaciones de eventos: [nombre, OK / NO, personas, costo, precio, margen] ----
+function renderEventos() {
+  const E = (FU() || {}).eventos || [], es = x => E.filter(e => e[1] === x), OK = es('OK');
+  const suma = (a, i) => d3.sum(a, e => e[i]), tarj = (t, v, s) => `<div class="card kpi"><h3>${t}</h3><span class="big">${v}</span><div class="meta">${s}</div></div>`;
+  document.getElementById('e-kpi').innerHTML = tarj('Cotizaciones cargadas', E.length, `${OK.length} con "OK", ${es('NO').length} con "NO" y ${es('').length} sin marca en el nombre de la hoja`) +
+    tarj('Precio cotizado con "OK"', corto(suma(OK, 4)), `${OK.length} cotizaciones, sin IVA`) + tarj('Margen cotizado con "OK"', pct(suma(OK, 5) / suma(OK, 4)), 'Margen sobre precio según la planilla, antes de impuestos') +
+    tarj('Precio por persona con "OK"', pesos(d3.median(OK.filter(e => e[2]), e => e[4] / e[2])), 'Mediana de las cotizaciones');
+  const q = normTxt(S.q.eventos), L = E.filter(e => !q || normTxt(e[0]).includes(q)).slice().reverse();
+  document.getElementById('tb-ev').innerHTML = '<thead><tr><th>Evento (nombre de la hoja)</th><th>Marca</th><th class="n">Personas</th><th class="n">Costo</th><th class="n">Precio</th><th class="n">Margen</th><th class="n">Margen / precio</th><th class="n">Precio por persona</th></tr></thead><tbody>' +
+    (L.length ? L.map(e => `<tr><td>${esc(e[0])}</td><td>${e[1] ? `<span class="tag">${e[1]}</span>` : '<span class="msg">sin marca</span>'}</td><td class="n">${entero(e[2] ?? NaN)}</td><td class="n">${pesos(e[3])}</td><td class="n">${pesos(e[4])}</td><td class="n">${pesos(e[5])}</td><td class="n">${e[4] ? pct(e[5] / e[4]) : '—'}</td><td class="n">${e[2] && e[4] ? pesos(e[4] / e[2]) : '—'}</td></tr>`).join('') : '<tr><td colspan="8" class="msg">Ninguna cotización coincide.</td></tr>') + '</tbody>';
+}
+
+// ---- Controles entre fuentes ----
+function renderDatos() {
+  const F = FU(); if (!F) return;
+  const LB = F.libro || {}, EG = F.egresos || {};
+  const conIva = IND.filter(r => r.xv && LB[r.mes] && Math.abs(r.xv / LB[r.mes].total - 1) < .01 && r.xv / LB[r.mes].ventas > 1.05);
+  const ca = document.getElementById('c-aviso'); ca.hidden = !conIva.length;
+  ca.textContent = `En ${conIva.map(r => label(r.mes)).join(' y ')}, las ventas del Excel de control incluyen IVA, comisiones y recargos; en los otros meses, no. El tablero usa siempre ventas sin IVA.`;
+  const dif = (a, b) => a == null || b == null ? '<td class="n">—</td>' : `<td class="n">${a - b >= 0 ? '+' : '−'}${corto(Math.abs(a - b))}</td>`;
+  document.getElementById('tb-conc').innerHTML = '<thead><tr><th>Mes</th><th class="n">Ventas Fudo</th><th class="n">Ventas libro</th><th class="n">Ventas Excel</th><th class="n">Excel − libro</th><th class="n">Insumos libro</th><th class="n">Compras Excel</th><th class="n">Excel − libro</th></tr></thead><tbody>' +
+    IND.map(e => { const l = LB[e.mes] || {}, vf = F.ventas[e.mes] && F.ventas[e.mes].fuente === 'fudo' ? sumaV(e.mes) : null, mp = EG[e.mes] ? EG[e.mes].rubros['Materia Prima'] : null;
+      return `<tr><td>${xLabel(e.mes)}</td><td class="n">${corto(vf)}</td><td class="n">${corto(l.ventas)}</td><td class="n">${corto(e.xv)}</td>${dif(e.xv, l.ventas)}<td class="n">${corto(mp)}</td><td class="n">${corto(e.xc)}</td>${dif(e.xc, mp)}</tr>`; }).join('') + '</tbody>';
+  const T = F.totales || {}, ms = Object.keys(T).filter(x => F.ventas[x] && !PARC(x)).reverse();
+  document.getElementById('tb-vm').innerHTML = '<thead><tr><th>Mes</th><th class="n">Pedidos tablero</th><th class="n">Pedidos planilla</th><th class="n">Diferencia</th><th class="n">Ventas tablero</th><th class="n">Ventas planilla</th><th class="n">Diferencia</th></tr></thead><tbody>' +
+    ms.map(x => { const n = pedidosOk(x).length, v = sumaV(x), [a, b] = T[x], d = n - a, w = v / b - 1; return `<tr><td>${label(x)}</td><td class="n">${n}</td><td class="n">${a}</td><td class="n">${d > 0 ? '+' : d < 0 ? '−' : ''}${Math.abs(d)}</td><td class="n">${corto(v)}</td><td class="n">${corto(b)}</td><td class="n">${Math.abs(w) < 5e-4 ? '' : w > 0 ? '+' : '−'}${pct(Math.abs(w))}</td></tr>`; }).join('') + '</tbody>';
 }
 
 function iniciar(data) {
@@ -1006,21 +1239,50 @@ function iniciar(data) {
   const cerr = IND.filter(r => r.cerrado);
   S.mes = (cerr.length ? cerr[cerr.length - 1] : IND[IND.length - 1]).mes;
   const sel = document.getElementById('mes');
-  sel.replaceChildren(...IND.map(r => new Option(label(r.mes) + (r.cerrado ? '' : ' (en curso)'), r.mes)));
+  const todos = [...new Set([...IND.map(r => r.mes), ...(FU() ? mesesF() : [])])].sort().reverse();
+  sel.replaceChildren(...[...new Set(todos.map(x => x.slice(0, 4)))].map(y => { const g = document.createElement('optgroup'); g.label = y;
+    todos.filter(x => x.startsWith(y)).forEach(x => { const r = IND.find(i => i.mes === x), p = PARC(x); g.append(new Option(label(x) + (p && p[0] ? ' (incompleto)' : p || (r && !r.cerrado) ? ' (en curso)' : ''), x)); }); return g; }));
   sel.value = S.mes; sel.onchange = () => { S.mes = sel.value; render(); };
-  document.getElementById('loading').remove();
-  document.getElementById('resumen').hidden = false; document.getElementById('notas').hidden = false;
-  document.getElementById('act').textContent = data.actualizado ? 'Última actualización de los datos: ' + data.actualizado + '.' : '';
+  document.getElementById('loading').remove(); document.getElementById('intro').hidden = false;
+  document.getElementById('act').textContent = data.actualizado ? 'Copia del ' + data.actualizado + '.' : '';
   document.getElementById('act-fudo').textContent = FU() ? `Última lectura: ${FU().generado} (${FU().archivos.length} archivos).` : '';
-  render();
+  ir(location.hash.slice(1), false);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => render());
 }
-document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x === b)));
-  document.querySelectorAll('main section').forEach(s => { s.hidden = s.id !== b.dataset.tab; });
+// ---- Menú de secciones ----
+const menu = document.getElementById('menu'), velo = document.getElementById('velo'), hamb = document.getElementById('abrir');
+document.getElementById('menu-lista').innerHTML = SEC.map(([g, xs]) => `<p>${g}</p>` + xs.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')).join('');
+function abrirMenu(si) {
+  menu.classList.toggle('abierto', si); menu.inert = !si; velo.hidden = !si;
+  hamb.setAttribute('aria-expanded', String(si)); document.body.style.overflow = si ? 'hidden' : '';
+  if (si) (menu.querySelector('[aria-current]') || menu.querySelector('a')).focus(); else hamb.focus({ preventScroll: true });
+}
+function ir(id, arriba = true) {
+  S.tab = TIT[id] ? id : 'resumen';
+  document.querySelectorAll('main > section').forEach(s => { s.hidden = s.id !== S.tab; });
+  if (arriba) window.scrollTo(0, 0);
   if (D) render();
+}
+hamb.addEventListener('click', () => abrirMenu(true));
+document.getElementById('cerrar').addEventListener('click', () => abrirMenu(false));
+velo.addEventListener('click', () => abrirMenu(false));
+document.addEventListener('keydown', e => {
+  if (!menu.classList.contains('abierto')) return;
+  if (e.key === 'Escape') return abrirMenu(false);
+  if (e.key !== 'Tab') return;                       // el foco queda dentro del menú abierto
+  const f = [...menu.querySelectorAll('a, button')], u = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); u.focus(); }
+  else if (!e.shiftKey && document.activeElement === u) { e.preventDefault(); f[0].focus(); }
+});
+document.querySelectorAll('.menu-lista a, .marca').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); const id = a.hash.slice(1);
+  if (menu.classList.contains('abierto')) abrirMenu(false);
+  try { history.pushState(null, '', '#' + id); } catch (_) { /* dentro de un marco sin permiso de historial */ }
+  ir(id);
 }));
-document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { S.agr = b.dataset.agr; if (D) render(); }));
+window.addEventListener('popstate', () => ir(location.hash.slice(1)));
+document.querySelectorAll('[data-agr]').forEach(b => b.addEventListener('click', () => { S.agr = b.dataset.agr; if (D) render(); }));
+document.querySelectorAll('[data-per]').forEach(b => b.addEventListener('click', () => { S.per = b.dataset.per; if (D) render(); }));
 document.querySelectorAll('input[type=search]').forEach(i => i.addEventListener('input', () => { S.q[i.dataset.q] = i.value; render(); }));
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => D && render(), 200); });
 
